@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jukebox 45 Tours — Studio Vinyle Hi-Fi</title>
+  <style>
+    :root {
+      --wood-dark: #24160e;
+      --wood-mid: #3d2518;
+      --brass: #d4af6e;
+      --brass-bright: #f5d38e;
+      --ivory-top: #fbf4e6;
+      --ivory-bottom: #e5d2b0;
+      --amber: #ffae38;
+      --teal: #2ea39b;
+      --ink: #221710;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1f1916 0%, #0d0a09 75%);
+      color: #f4ead8;
+      display: flex;
+      justify-content: center;
+    }
+
+    .jukebox {
+      width: 100%;
+      max-width: 780px;
+      border-radius: 26px;
+      padding: 20px;
+      background:
+        linear-gradient(145deg, rgba(255, 214, 140, 0.14), transparent 35%),
+        linear-gradient(180deg, var(--wood-mid) 0%, var(--wood-dark) 100%);
+      border: 2px solid rgba(212, 175, 110, 0.45);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 235, 190, 0.25);
+    }
+
+    .jukebox-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: rgba(14, 9, 6, 0.55);
+      border: 1px solid rgba(212, 175, 110, 0.3);
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brass-bright);
+      font-weight: 700;
+    }
+
+    .filter-badge {
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 174, 56, 0.14);
+      border: 1px solid rgba(255, 174, 56, 0.4);
+      color: #ffd999;
+    }
+
+    .stage {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 18px;
+      align-items: center;
+      padding: 18px;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255, 174, 56, 0.14), transparent 55%),
+        radial-gradient(circle at 85% 75%, rgba(46, 163, 155, 0.14), transparent 50%),
+        #120d0a;
+      border: 1px solid rgba(212, 175, 110, 0.28);
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 640px) {
+      .stage {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+    }
+
+    .turntable-wrap {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      margin: 0 auto;
+      display: grid;
+      place-items: center;
+    }
+
+    .vinyl {
+      width: 224px;
+      height: 224px;
+      border-radius: 50%;
+      background:
+        repeating-radial-gradient(
+          circle,
+          #161616 0px,
+          #161616 2px,
+          #262626 3px,
+          #141414 4px
+        );
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7);
+      display: grid;
+      place-items: center;
+      transition: transform 0.35s ease;
+    }
+
+    .vinyl.is-spinning {
+      animation: spin 1.33s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .label {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: var(--amber);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      font-weight: 700;
+      border: 3px solid #141414;
+      transition: background 0.25s ease, transform 0.35s ease;
+    }
+
+    .label.is-side-b {
+      background: var(--teal);
+      color: #f4fffd;
+      transform: rotateY(180deg);
+    }
+
+    .label-side {
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .label-title {
+      font-size: 0.72rem;
+      line-height: 1.15;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .tonearm-svg {
+      position: absolute;
+      top: -6px;
+      right: -12px;
+      width: 110px;
+      height: 190px;
+      transform-origin: 78px 26px;
+      transform: rotate(-28deg);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    body.arm-playing .tonearm-svg {
+      transform: rotate(8deg);
+    }
+
+    .deck-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .now-playing {
+      font-size: 0.85rem;
+      color: #e6d5b8;
+      min-height: 40px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      flex: 1 1 auto;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(212, 175, 110, 0.45);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f6e7cb;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 174, 56, 0.18);
+    }
+
+    .keypad-panel {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(15, 10, 7, 0.72);
+      border: 1px solid rgba(212, 175, 110, 0.32);
+      margin-bottom: 16px;
+    }
+
+    .keypad-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .keypad-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brass-bright);
+      font-weight: 700;
+    }
+
+    .end-mode {
+      font-size: 0.82rem;
+      color: #dfd0b6;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .end-mode select {
+      background: #241710;
+      color: #f6e7cb;
+      border: 1px solid rgba(212, 175, 110, 0.45);
+      border-radius: 6px;
+      padding: 4px 8px;
+    }
+
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 10px;
+    }
+
+    .key-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid rgba(212, 175, 110, 0.38);
+      border-radius: 9px;
+      background: linear-gradient(180deg, var(--ivory-top) 0%, var(--ivory-bottom) 100%);
+      color: var(--ink);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #8a6d43, 0 6px 14px rgba(0, 0, 0, 0.35);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.2s ease;
+    }
+
+    .key-btn:hover {
+      filter: brightness(1.03);
+    }
+
+    .key-btn[aria-pressed="true"],
+    .key-btn.is-active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #6e522b, 0 0 18px rgba(255, 174, 56, 0.65);
+      background: linear-gradient(180deg, #fff6df 0%, #ffd28a 100%);
+      border-color: #ffbe55;
+    }
+
+    .key-code {
+      flex: 0 0 auto;
+      padding: 3px 7px;
+      border-radius: 5px;
+      background: #2b1d14;
+      color: #f6c97a;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+    }
+
+    .key-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .keypad-empty {
+      margin: 8px 0 0;
+      font-size: 0.9rem;
+      color: #f2be7a;
+    }
+
+    .grille {
+      height: 44px;
+      border-radius: 14px;
+      border: 1px solid rgba(212, 175, 110, 0.28);
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(212, 175, 110, 0.14) 0px,
+          rgba(212, 175, 110, 0.14) 2px,
+          transparent 2px,
+          transparent 8px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.35) 0px,
+          rgba(0, 0, 0, 0.35) 2px,
+          rgba(54, 34, 22, 0.55) 2px,
+          rgba(54, 34, 22, 0.55) 8px
+        );
+    }
+  </style>
+</head>
+<body>
+  <main class="jukebox">
+    <header class="jukebox-header">
+      <div class="brand">Wurlitzer IA • 45 Tours</div>
+      <div id="filterBadge" class="filter-badge">Filtre : tous</div>
+    </header>
+
+    <section class="stage" aria-label="Platine vinyle">
+      <div class="turntable-wrap">
+        <div id="vinyl" class="vinyl">
+          <div id="recordLabel" class="label">
+            <span id="labelSide" class="label-side">Face A</span>
+            <span id="labelTitle" class="label-title">Prêt</span>
+          </div>
+        </div>
+
+        <svg class="tonearm-svg" viewBox="0 0 110 190" aria-hidden="true">
+          <circle cx="78" cy="26" r="16" fill="#d4af6e" stroke="#5e4621" stroke-width="3" />
+          <path
+            d="M78 36 C76 92, 54 126, 26 168"
+            fill="none"
+            stroke="#e8d3a2"
+            stroke-width="6"
+            stroke-linecap="round"
+          />
+          <rect x="16" y="162" width="18" height="12" rx="2" transform="rotate(32 25 168)" fill="#b88d46" />
+        </svg>
+      </div>
+
+      <div class="deck-controls">
+        <div id="nowPlaying" class="now-playing">Sélectionnez une touche pour lancer un .m4a.</div>
+        <div class="btn-row">
+          <button id="togglePlayBtn" class="ctrl-btn" type="button">Lecture / Pause</button>
+          <button id="flipSideBtn" class="ctrl-btn" type="button">Face A / B</button>
+          <button id="stopBtn" class="ctrl-btn" type="button">Stop</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="keypad-panel" aria-label="Sélection des 45 tours">
+      <div class="keypad-toolbar">
+        <span class="keypad-label">Sélectionner une touche</span>
+        <label class="end-mode">
+          Fin de piste :
+          <select id="endModeSelect">
+            <option value="next" selected>Morceau suivant</option>
+            <option value="loop">Rejouer la face</option>
+            <option value="stop">Repos du bras</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="jukeboxKeypad" class="keypad-grid" role="group" aria-label="Touches du jukebox"></div>
+      <p id="keypadEmpty" class="keypad-empty" hidden>Aucun fichier .m4a ne correspond au filtre actif.</p>
+      <audio id="audioPlayer" preload="metadata"></audio>
+    </section>
+
+    <div class="grille" aria-hidden="true"></div>
+  </main>
+
+  <script>
+    const TRACKS = [
+      { file: "#S01-01-ouverture-ia.m4a", title: "Ouverture IA", code: "A1" },
+      { file: "#S01-02-resume-match.m4a", title: "Résumé du week-end", code: "A2" },
+      { file: "#S01-03-archive-1960.m4a", title: "Clin d'œil 1960", code: "B1" },
+      { file: "#S02-01-nouvel-outil.m4a", title: "Nouvel outil", code: "A1" }
+    ];
+
+    const keypadEl = document.getElementById("jukeboxKeypad");
+    const emptyEl = document.getElementById("keypadEmpty");
+    const endModeEl = document.getElementById("endModeSelect");
+    const filterBadgeEl = document.getElementById("filterBadge");
+    const nowPlayingEl = document.getElementById("nowPlaying");
+    const labelTitleEl = document.getElementById("labelTitle");
+    const labelSideEl = document.getElementById("labelSide");
+    const recordLabelEl = document.getElementById("recordLabel");
+    const vinylEl = document.getElementById("vinyl");
+    const audioEl = document.getElementById("audioPlayer");
+
+    let filteredTracks = [];
+    let activeIndex = -1;
+    let isSideB = false;
+    let demoTimer = null;
+
+    function buildTrackCode(track, index) {
+      if (track.code) return track.code;
+      const banks = ["A", "B", "C", "D"];
+      const bank = banks[Math.floor(index / 6) % banks.length];
+      const slot = (index % 6) + 1;
+      return `${bank}${slot}`;
+    }
+
+    function setActiveKey(index) {
+      activeIndex = index;
+      keypadEl.querySelectorAll(".key-btn").forEach((btn, i) => {
+        const isActive = i === index;
+        btn.classList.toggle("is-active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+    }
+
+    function setSide(sideB) {
+      isSideB = sideB;
+      recordLabelEl.classList.toggle("is-side-b", isSideB);
+      labelSideEl.textContent = isSideB ? "Face B" : "Face A";
+
+      if (audioEl.duration && Number.isFinite(audioEl.duration)) {
+        audioEl.currentTime = isSideB ? audioEl.duration * 0.55 : 0;
+      }
+    }
+
+    function startDemoFallback(track) {
+      clearInterval(demoTimer);
+      vinylEl.classList.add("is-spinning");
+      nowPlayingEl.textContent = `Mode démo : ${track.title} (${track.file})`;
+      demoTimer = setTimeout(() => {
+        audioEl.dispatchEvent(new Event("ended"));
+      }, 6000);
+    }
+
+    function selectTrack(index, { autoplay = true } = {}) {
+      const track = filteredTracks[index];
+      if (!track) return;
+
+      clearTimeout(demoTimer);
+      setActiveKey(index);
+      setSide(false);
+      labelTitleEl.textContent = track.title;
+      nowPlayingEl.textContent = `Lecture : ${track.title}`;
+      document.body.classList.add("arm-playing");
+
+      audioEl.src = encodeURI(track.file);
+      if (autoplay) {
+        audioEl.play().then(() => {
+          vinylEl.classList.add("is-spinning");
+        }).catch(() => {
+          startDemoFallback(track);
+        });
+      }
+    }
+
+    function stopPlayback() {
+      clearTimeout(demoTimer);
+      audioEl.pause();
+      audioEl.currentTime = 0;
+      vinylEl.classList.remove("is-spinning");
+      document.body.classList.remove("arm-playing");
+      setActiveKey(-1);
+      labelTitleEl.textContent = "Prêt";
+      nowPlayingEl.textContent = "Bras au repos.";
+    }
+
+    function renderKeypad(rawFilter = "") {
+      const normalizedFilter = decodeURIComponent(rawFilter);
+      filterBadgeEl.textContent = normalizedFilter ? `Filtre : ${normalizedFilter}` : "Filtre : tous";
+
+      filteredTracks = TRACKS.filter((t) => t.file.startsWith(normalizedFilter));
+      keypadEl.innerHTML = "";
+      emptyEl.hidden = filteredTracks.length > 0;
+
+      filteredTracks.forEach((track, index) => {
+        const code = buildTrackCode(track, index);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "key-btn";
+        btn.setAttribute("aria-pressed", "false");
+        btn.innerHTML = `<span class="key-code">${code}</span><span class="key-title">${track.title}</span>`;
+        btn.addEventListener("click", () => selectTrack(index, { autoplay: true }));
+        keypadEl.appendChild(btn);
+      });
+    }
+
+    document.getElementById("togglePlayBtn").addEventListener("click", () => {
+      if (activeIndex === -1 && filteredTracks.length > 0) {
+        selectTrack(0, { autoplay: true });
+        return;
+      }
+      if (audioEl.paused) {
+        audioEl.play().then(() => vinylEl.classList.add("is-spinning")).catch(() => {});
+      } else {
+        audioEl.pause();
+        vinylEl.classList.remove("is-spinning");
+      }
+    });
+
+    document.getElementById("flipSideBtn").addEventListener("click", () => {
+      setSide(!isSideB);
+    });
+
+    document.getElementById("stopBtn").addEventListener("click", stopPlayback);
+
+    audioEl.addEventListener("ended", () => {
+      const mode = endModeEl.value;
+      if (mode === "loop" && activeIndex !== -1) {
+        audioEl.currentTime = 0;
+        audioEl.play().catch(() => {});
+        return;
+      }
+      if (mode === "next" && filteredTracks.length > 0) {
+        const nextIndex = (activeIndex + 1) % filteredTracks.length;
+        selectTrack(nextIndex, { autoplay: true });
+        return;
+      }
+      stopPlayback();
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const rawFilter = params.get("filtre") || "";
+    renderKeypad(rawFilter);
+  </script>
+</body>
+</html>
