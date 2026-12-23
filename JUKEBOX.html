@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jukebox 45 Tours</title>
+  <title>Jukebox 45 Tours — Années 60</title>
   <style>
     :root {
-      --wood-dark: #24160e;
-      --wood-mid: #3d2518;
-      --brass: #d4af6e;
-      --brass-bright: #f5d38e;
-      --ivory-top: #fbf4e6;
-      --ivory-bottom: #e5d2b0;
-      --amber: #ffae38;
-      --ink: #221710;
+      --chrome-light: #ffffff;
+      --chrome-mid: #bfc9d4;
+      --chrome-dark: #54606d;
+      --neon-cyan: #38f2ff;
+      --neon-coral: #ff5e4d;
+      --neon-amber: #ffbe3b;
+      --cabinet-dark: #1d1416;
+      --cabinet-mid: #332024;
+      --ivory-top: #fff9ec;
+      --ivory-bottom: #e8d5b3;
+      --ink: #241612;
     }
 
     * {
@@ -24,8 +27,11 @@
       margin: 0;
       padding: 16px;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1f1916 0%, #0d0a09 75%);
-      color: #f4ead8;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(56, 242, 255, 0.14), transparent 55%),
+        radial-gradient(circle at 15% 80%, rgba(255, 94, 77, 0.12), transparent 50%),
+        #0c090b;
+      color: #fff3dc;
       display: flex;
       justify-content: center;
     }
@@ -33,74 +39,100 @@
     .jukebox {
       width: 100%;
       max-width: 720px;
-      border-radius: 26px;
-      padding: 20px;
-      background: linear-gradient(180deg, var(--wood-mid) 0%, var(--wood-dark) 100%);
-      border: 2px solid rgba(212, 175, 110, 0.45);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      border-radius: 140px 140px 28px 28px;
+      padding: 20px 22px 24px;
+      background: linear-gradient(180deg, var(--cabinet-mid) 0%, var(--cabinet-dark) 100%);
+      border: 4px solid var(--chrome-mid);
+      box-shadow:
+        0 0 0 2px #1a1d21,
+        0 0 28px rgba(56, 242, 255, 0.25),
+        0 26px 60px rgba(0, 0, 0, 0.75);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Arche néon années 60 */
+    .jukebox::before {
+      content: "";
+      position: absolute;
+      inset: 8px 10px auto;
+      height: 170px;
+      border-radius: 132px 132px 18px 18px;
+      border-top: 5px solid var(--neon-cyan);
+      border-left: 4px solid var(--neon-coral);
+      border-right: 4px solid var(--neon-coral);
+      box-shadow: 0 0 18px rgba(56, 242, 255, 0.55);
+      pointer-events: none;
     }
 
     .jukebox-header {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 16px;
-      border-radius: 14px;
-      background: rgba(14, 9, 6, 0.55);
-      border: 1px solid rgba(212, 175, 110, 0.3);
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #3c4752 0%, #171c21 100%);
+      border: 2px solid var(--chrome-light);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.6), 0 6px 16px rgba(0, 0, 0, 0.5);
       margin-bottom: 18px;
     }
 
     .brand {
-      font-size: 0.95rem;
-      letter-spacing: 0.12em;
+      font-size: 0.96rem;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--brass-bright);
-      font-weight: 700;
+      color: var(--neon-amber);
+      text-shadow: 0 0 10px rgba(255, 190, 59, 0.6);
+      font-weight: 800;
     }
 
     .filter-badge {
       font-size: 0.8rem;
-      padding: 4px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(255, 174, 56, 0.14);
-      border: 1px solid rgba(255, 174, 56, 0.4);
-      color: #ffd999;
+      background: rgba(56, 242, 255, 0.14);
+      border: 1px solid var(--neon-cyan);
+      color: #c8fbff;
+      font-weight: 600;
     }
 
     .stage {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 14px;
       padding: 20px;
-      border-radius: 18px;
-      background: #120d0a;
-      border: 1px solid rgba(212, 175, 110, 0.28);
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(255, 190, 59, 0.14), transparent 60%),
+        #120c0e;
+      border: 2px solid rgba(255, 190, 59, 0.45);
       margin-bottom: 18px;
     }
 
     .turntable-wrap {
       position: relative;
-      width: 240px;
-      height: 240px;
+      width: 244px;
+      height: 244px;
       display: grid;
       place-items: center;
     }
 
     .vinyl {
-      width: 224px;
-      height: 224px;
+      width: 226px;
+      height: 226px;
       border-radius: 50%;
       background: repeating-radial-gradient(
         circle,
-        #161616 0px,
-        #161616 2px,
-        #262626 3px,
-        #141414 4px
+        #151515 0px,
+        #151515 2px,
+        #2b2b2b 3px,
+        #131313 4px
       );
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75);
       display: grid;
       place-items: center;
     }
@@ -114,17 +146,17 @@
     }
 
     .label {
-      width: 82px;
-      height: 82px;
+      width: 84px;
+      height: 84px;
       border-radius: 50%;
-      background: var(--amber);
+      background: radial-gradient(circle at 35% 30%, #ffe37a 0%, #f59e0b 85%);
       color: var(--ink);
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
       padding: 8px;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 0.75rem;
       line-height: 1.15;
       border: 3px solid #141414;
@@ -134,29 +166,32 @@
       position: absolute;
       top: -6px;
       right: -12px;
-      width: 110px;
-      height: 190px;
+      width: 112px;
+      height: 192px;
       transform-origin: 78px 26px;
-      transform: rotate(-28deg);
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotate(-34deg);
+      transition: transform 0.36s cubic-bezier(0.32, 0.9, 0.35, 1.05);
       pointer-events: none;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.65));
     }
 
     body.arm-playing .tonearm-svg {
-      transform: rotate(8deg);
+      transform: rotate(9deg);
     }
 
     .now-playing {
       font-size: 0.9rem;
-      color: #e6d5b8;
+      color: #ffe8c2;
       text-align: center;
     }
 
     .keypad-panel {
+      position: relative;
       padding: 16px;
       border-radius: 18px;
-      background: rgba(15, 10, 7, 0.72);
-      border: 1px solid rgba(212, 175, 110, 0.32);
+      background: linear-gradient(180deg, #272d33 0%, #14171b 100%);
+      border: 2px solid var(--chrome-mid);
+      margin-bottom: 16px;
     }
 
     .keypad-grid {
@@ -170,32 +205,32 @@
       align-items: center;
       gap: 10px;
       padding: 10px 12px;
-      border: 1px solid rgba(212, 175, 110, 0.38);
-      border-radius: 9px;
+      border: 2px solid #d9b679;
+      border-radius: 10px;
       background: linear-gradient(180deg, var(--ivory-top) 0%, var(--ivory-bottom) 100%);
       color: var(--ink);
       font: inherit;
       text-align: left;
       cursor: pointer;
-      box-shadow: 0 4px 0 #8a6d43, 0 6px 14px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 4px 0 #8a6437, 0 6px 14px rgba(0, 0, 0, 0.45);
       transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
 
     .key-btn[aria-pressed="true"],
     .key-btn.is-active {
       transform: translateY(3px);
-      box-shadow: 0 1px 0 #6e522b, 0 0 18px rgba(255, 174, 56, 0.65);
-      background: linear-gradient(180deg, #fff6df 0%, #ffd28a 100%);
-      border-color: #ffbe55;
+      box-shadow: 0 1px 0 #6b4c28, 0 0 18px rgba(255, 94, 77, 0.75);
+      background: linear-gradient(180deg, #fff5dc 0%, #ffc870 100%);
+      border-color: var(--neon-coral);
     }
 
     .key-code {
       flex: 0 0 auto;
       padding: 3px 7px;
       border-radius: 5px;
-      background: #2b1d14;
-      color: #f6c97a;
-      font-weight: 700;
+      background: #1b2026;
+      color: var(--neon-cyan);
+      font-weight: 800;
       font-size: 0.82rem;
     }
 
@@ -204,21 +239,37 @@
       text-overflow: ellipsis;
       white-space: nowrap;
       font-size: 0.88rem;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .keypad-empty {
       margin: 0;
       font-size: 0.9rem;
-      color: #f2be7a;
+      color: var(--neon-amber);
       text-align: center;
+    }
+
+    /* Grille rétro années 60 */
+    .grille {
+      height: 36px;
+      border-radius: 12px;
+      border: 2px solid var(--chrome-dark);
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 190, 59, 0.35) 0px,
+          rgba(255, 190, 59, 0.35) 3px,
+          transparent 3px,
+          transparent 12px
+        ),
+        linear-gradient(180deg, #2d1b1e 0%, #160e10 100%);
     }
   </style>
 </head>
 <body>
   <main class="jukebox">
     <header class="jukebox-header">
-      <div class="brand">Jukebox 45 Tours</div>
+      <div class="brand">Select-O-Matic 60</div>
       <div id="filterBadge" class="filter-badge">Filtre : tous</div>
     </header>
 
@@ -229,15 +280,15 @@
         </div>
 
         <svg class="tonearm-svg" viewBox="0 0 110 190" aria-hidden="true">
-          <circle cx="78" cy="26" r="16" fill="#d4af6e" stroke="#5e4621" stroke-width="3" />
+          <circle cx="78" cy="26" r="16" fill="#dce4ec" stroke="#54606d" stroke-width="3" />
           <path
             d="M78 36 C76 92, 54 126, 26 168"
             fill="none"
-            stroke="#e8d3a2"
+            stroke="#f4f8fc"
             stroke-width="6"
             stroke-linecap="round"
           />
-          <rect x="16" y="162" width="18" height="12" rx="2" transform="rotate(32 25 168)" fill="#b88d46" />
+          <rect x="16" y="162" width="18" height="12" rx="2" transform="rotate(32 25 168)" fill="#ff5e4d" />
         </svg>
       </div>
 
@@ -249,10 +300,11 @@
       <p id="keypadEmpty" class="keypad-empty" hidden>Aucun fichier audio (.mp3 / .m4a) ne correspond au filtre.</p>
       <audio id="audioPlayer"></audio>
     </section>
+
+    <div class="grille" aria-hidden="true"></div>
   </main>
 
   <script>
-    // Ajoutez ici vos fichiers .mp3 (et .m4a) présents dans le même dossier
     const TRACKS = [
       { file: "S01-01-ouverture-ia.m4a", title: "Ouverture IA", code: "A1" },
       { file: "S01-BACH.mp3", title: "BACH", code: "A2" },
@@ -270,6 +322,7 @@
     const audioEl = document.getElementById("audioPlayer");
 
     let filteredTracks = [];
+    let switchTimer = null;
 
     function audioUrl(filename) {
       return encodeURI(filename).replace(/#/g, "%23");
@@ -284,6 +337,7 @@
     }
 
     function stopAndReset() {
+      clearTimeout(switchTimer);
       vinylEl.classList.remove("is-spinning");
       document.body.classList.remove("arm-playing");
       setActiveKey(-1);
@@ -291,11 +345,7 @@
       nowPlayingEl.textContent = "Lecture terminée.";
     }
 
-    function playTrack(index) {
-      const track = filteredTracks[index];
-      if (!track) return;
-
-      setActiveKey(index);
+    function startTrackAudio(track) {
       labelTitleEl.textContent = track.title;
       nowPlayingEl.textContent = `Lecture : ${track.title}`;
       document.body.classList.add("arm-playing");
@@ -307,6 +357,24 @@
         vinylEl.classList.remove("is-spinning");
         document.body.classList.remove("arm-playing");
       });
+    }
+
+    function playTrack(index) {
+      const track = filteredTracks[index];
+      if (!track) return;
+
+      clearTimeout(switchTimer);
+      setActiveKey(index);
+
+      // Fait repartir le bras au repos avant de changer de 45 tours
+      const wasPlaying = document.body.classList.contains("arm-playing") || !audioEl.paused;
+      audioEl.pause();
+      document.body.classList.remove("arm-playing");
+      vinylEl.classList.remove("is-spinning");
+      nowPlayingEl.textContent = `Changement de disque : ${track.title}…`;
+
+      const delay = wasPlaying ? 380 : 80;
+      switchTimer = setTimeout(() => startTrackAudio(track), delay);
     }
 
     async function filterExistingTracks(tracks) {
