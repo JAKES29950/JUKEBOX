@@ -19,9 +19,7 @@
       --ink: #241612;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -51,7 +49,6 @@
       overflow: hidden;
     }
 
-    /* Arche néon années 60 */
     .jukebox::before {
       content: "";
       position: absolute;
@@ -137,13 +134,8 @@
       place-items: center;
     }
 
-    .vinyl.is-spinning {
-      animation: spin 1.33s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    .vinyl.is-spinning { animation: spin 1.33s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     .label {
       width: 84px;
@@ -175,9 +167,7 @@
       filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.65));
     }
 
-    body.arm-playing .tonearm-svg {
-      transform: rotate(9deg);
-    }
+    body.arm-playing .tonearm-svg { transform: rotate(9deg); }
 
     .now-playing {
       font-size: 0.9rem;
@@ -249,7 +239,6 @@
       text-align: center;
     }
 
-    /* Grille rétro années 60 */
     .grille {
       height: 36px;
       border-radius: 12px;
@@ -278,21 +267,13 @@
         <div id="vinyl" class="vinyl">
           <div id="labelTitle" class="label">Prêt</div>
         </div>
-
         <svg class="tonearm-svg" viewBox="0 0 110 190" aria-hidden="true">
           <circle cx="78" cy="26" r="16" fill="#dce4ec" stroke="#54606d" stroke-width="3" />
-          <path
-            d="M78 36 C76 92, 54 126, 26 168"
-            fill="none"
-            stroke="#f4f8fc"
-            stroke-width="6"
-            stroke-linecap="round"
-          />
+          <path d="M78 36 C76 92, 54 126, 26 168" fill="none" stroke="#f4f8fc" stroke-width="6" stroke-linecap="round" />
           <rect x="16" y="162" width="18" height="12" rx="2" transform="rotate(32 25 168)" fill="#ff5e4d" />
         </svg>
       </div>
-
-      <div id="nowPlaying" class="now-playing">Sélectionnez un fichier sur le pavé ci-dessous.</div>
+      <div id="nowPlaying" class="now-playing">Chargement des fichiers audio…</div>
     </section>
 
     <section class="keypad-panel" aria-label="Fichiers audio">
@@ -305,7 +286,11 @@
   </main>
 
   <script>
-    const TRACKS = [
+    const GITHUB_OWNER = "JAKES29950";
+    const GITHUB_REPO = "JUKE-BOX";
+    const AUDIO_EXT = /\.(mp3|m4a|aac|ogg|wav)$/i;
+
+    const FALLBACK_TRACKS = [
       { file: "S01-01-ouverture-ia.m4a", title: "Ouverture IA", code: "A1" },
       { file: "S01-BACH.mp3", title: "BACH", code: "A2" },
       { file: "S01-HIERENCORE.mp3", title: "HIERENCORE", code: "A3" },
@@ -328,6 +313,19 @@
       return encodeURI(filename).replace(/#/g, "%23");
     }
 
+    function buildCode(index) {
+      const banks = ["A", "B", "C", "D"];
+      return `${banks[Math.floor(index / 6) % banks.length]}${(index % 6) + 1}`;
+    }
+
+    function formatTitle(filename) {
+      return filename
+        .replace(AUDIO_EXT, "")
+        .replace(/^#?S\d+-/i, "")
+        .replace(/[-_]+/g, " ")
+        .trim() || filename;
+    }
+
     function setActiveKey(index) {
       keypadEl.querySelectorAll(".key-btn").forEach((btn, i) => {
         const isActive = i === index;
@@ -347,7 +345,7 @@
 
     function startTrackAudio(track) {
       labelTitleEl.textContent = track.title;
-      nowPlayingEl.textContent = `Lecture : ${track.title}`;
+      nowPlayingEl.textContent = `Lecture : ${track.file}`;
       document.body.classList.add("arm-playing");
       vinylEl.classList.add("is-spinning");
 
@@ -366,7 +364,6 @@
       clearTimeout(switchTimer);
       setActiveKey(index);
 
-      // Fait repartir le bras au repos avant de changer de 45 tours
       const wasPlaying = document.body.classList.contains("arm-playing") || !audioEl.paused;
       audioEl.pause();
       document.body.classList.remove("arm-playing");
@@ -377,36 +374,42 @@
       switchTimer = setTimeout(() => startTrackAudio(track), delay);
     }
 
-    async function filterExistingTracks(tracks) {
-      if (window.location.protocol === "file:") return tracks;
-
-      const checks = await Promise.all(
-        tracks.map(async (track) => {
-          try {
-            const res = await fetch(audioUrl(track.file), { method: "HEAD" });
-            return res.ok ? track : null;
-          } catch {
-            return null;
-          }
-        })
-      );
-      return checks.filter(Boolean);
+    async function loadRepoAudioFiles() {
+      if (window.location.protocol === "file:") return FALLBACK_TRACKS;
+      try {
+        const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/`;
+        const res = await fetch(apiUrl, { cache: "no-store" });
+        if (!res.ok) throw new Error("API GitHub indisponible");
+        const items = await res.json();
+        return items
+          .filter((item) => item.type === "file" && AUDIO_EXT.test(item.name))
+          .sort((a, b) => a.name.localeCompare(b.name, "fr"))
+          .map((item, idx) => ({
+            file: item.name,
+            title: formatTitle(item.name),
+            code: buildCode(idx)
+          }));
+      } catch {
+        return FALLBACK_TRACKS;
+      }
     }
 
-    async function renderKeypad(rawFilter = "") {
-      const filter = decodeURIComponent(rawFilter);
+    async function init() {
+      const params = new URLSearchParams(window.location.search);
+      const filter = decodeURIComponent(params.get("filtre") || "");
       filterBadgeEl.textContent = filter ? `Filtre : ${filter}` : "Filtre : tous";
 
-      const matches = TRACKS.filter(
-        (t) =>
-          !filter ||
-          t.file.startsWith(filter) ||
-          t.file.startsWith(filter.replace(/^#/, ""))
-      );
-      filteredTracks = await filterExistingTracks(matches);
+      const allTracks = await loadRepoAudioFiles();
+      filteredTracks = allTracks.filter((t) => {
+        if (!filter) return true;
+        return t.file.startsWith(filter) || t.file.startsWith(filter.replace(/^#/, ""));
+      });
 
       keypadEl.innerHTML = "";
       emptyEl.hidden = filteredTracks.length > 0;
+      nowPlayingEl.textContent = filteredTracks.length
+        ? "Sélectionnez un fichier sur le pavé ci-dessous."
+        : "Aucun fichier trouvé avec ce filtre.";
 
       filteredTracks.forEach((track, index) => {
         const btn = document.createElement("button");
@@ -420,9 +423,7 @@
     }
 
     audioEl.addEventListener("ended", stopAndReset);
-
-    const params = new URLSearchParams(window.location.search);
-    renderKeypad(params.get("filtre") || "");
+    init();
   </script>
 </body>
 </html>
