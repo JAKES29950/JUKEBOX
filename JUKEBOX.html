@@ -73,7 +73,6 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 10px;
       padding: 12px 18px;
       border-radius: 999px;
@@ -92,12 +91,6 @@
       font-weight: 800;
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
     .filter-badge {
       font-size: 0.8rem;
       padding: 4px 12px;
@@ -106,25 +99,6 @@
       border: 1px solid var(--neon-cyan);
       color: #c8fbff;
       font-weight: 600;
-    }
-
-    .voice-btn {
-      font-size: 0.8rem;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(255, 190, 59, 0.16);
-      border: 1px solid var(--neon-amber);
-      color: #ffe8b0;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .voice-btn[aria-pressed="true"] {
-      background: rgba(255, 94, 77, 0.35);
-      border-color: var(--neon-coral);
-      color: #ffffff;
-      box-shadow: 0 0 12px rgba(255, 94, 77, 0.65);
     }
 
     .stage {
@@ -291,10 +265,7 @@
   <main class="jukebox">
     <header class="jukebox-header">
       <div class="brand">Select-O-Matic 60</div>
-      <div class="header-actions">
-        <button id="voiceBtn" type="button" class="voice-btn" aria-pressed="false">🎤 Micro</button>
-        <div id="filterBadge" class="filter-badge">Filtre : tous</div>
-      </div>
+      <div id="filterBadge" class="filter-badge">Filtre : tous</div>
     </header>
 
     <section class="stage" aria-label="Platine vinyle">
@@ -323,4 +294,232 @@
   <script>
     const GITHUB_OWNER = "JAKES29950";
     const GITHUB_REPO = "JUKE-BOX";
-    const AUDIO_EXT = /\.(mp3|m4a|
+    const AUDIO_EXT = /\.(mp3|m4a|aac|ogg|wav)$/i;
+    const CACHE_KEY = `jukebox_tracks_${GITHUB_OWNER}_${GITHUB_REPO}`;
+    const CACHE_TTL_MS = 60 * 60 * 1000; // 1 heure
+
+    const FALLBACK_TRACKS = [
+      { file: "S01-01-ouverture-ia.m4a", title: "Ouverture IA", code: "A1" },
+      { file: "S01-BACH.mp3", title: "BACH", code: "A2" },
+      { file: "S01-HIERENCORE.mp3", title: "HIERENCORE", code: "A3" },
+      { file: "S01-STONE.mp3", title: "STONE", code: "A4" },
+      { file: "S01-TUTENVAS.mp3", title: "TUTENVAS", code: "A5" }
+    ];
+
+    const keypadEl = document.getElementById("jukeboxKeypad");
+    const emptyEl = document.getElementById("keypadEmpty");
+    const filterBadgeEl = document.getElementById("filterBadge");
+    const nowPlayingEl = document.getElementById("nowPlaying");
+    const labelTitleEl = document.getElementById("labelTitle");
+    const vinylEl = document.getElementById("vinyl");
+    const audioEl = document.getElementById("audioPlayer");
+    const jukeboxEl = document.querySelector(".jukebox");
+
+    let filteredTracks = [];
+    let switchTimer = null;
+
+    function audioUrl(filename) {
+      return encodeURI(filename).replace(/#/g, "%23");
+    }
+
+    function buildCode(index) {
+      const banks = ["A", "B", "C", "D"];
+      return `${banks[Math.floor(index / 6) % banks.length]}${(index % 6) + 1}`;
+    }
+
+    function formatTitle(filename) {
+      return filename
+        .replace(AUDIO_EXT, "")
+        .replace(/^#?S\d+-/i, "")
+        .replace(/[-_]+/g, " ")
+        .trim() || filename;
+    }
+
+    function normalizeTracks(rawList) {
+      return rawList
+        .map((item) => (typeof item === "string" ? item : (item.file || item.name || "")))
+        .filter((name) => AUDIO_EXT.test(name))
+        .sort((a, b) => a.localeCompare(b, "fr"))
+        .map((name, idx) => ({
+          file: name,
+          title: formatTitle(name),
+          code: buildCode(idx)
+        }));
+    }
+
+    function readCache() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.tracks) || !parsed.timestamp) return null;
+        if (Date.now() - parsed.timestamp > CACHE_TTL_MS) return null;
+        return parsed.tracks;
+      } catch {
+        return null;
+      }
+    }
+
+    function writeCache(tracks) {
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({
+          timestamp: Date.now(),
+          tracks
+        }));
+      } catch {
+        // Ignore si le stockage est indisponible ou plein
+      }
+    }
+
+    function setActiveKey(index) {
+      keypadEl.querySelectorAll(".key-btn").forEach((btn, i) => {
+        const isActive = i === index;
+        btn.classList.toggle("is-active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+    }
+
+    function stopAndReset() {
+      clearTimeout(switchTimer);
+      vinylEl.classList.remove("is-spinning");
+      document.body.classList.remove("arm-playing");
+      setActiveKey(-1);
+      labelTitleEl.textContent = "Prêt";
+      nowPlayingEl.textContent = "Lecture terminée.";
+    }
+
+    function startTrackAudio(track) {
+      labelTitleEl.textContent = track.title;
+      nowPlayingEl.textContent = `Lecture : ${track.file}`;
+      document.body.classList.add("arm-playing");
+      vinylEl.classList.add("is-spinning");
+
+      audioEl.src = audioUrl(track.file);
+      audioEl.play().catch(() => {
+        nowPlayingEl.textContent = `Fichier introuvable : ${track.file}`;
+        vinylEl.classList.remove("is-spinning");
+        document.body.classList.remove("arm-playing");
+      });
+    }
+
+    function playTrack(index) {
+      const track = filteredTracks[index];
+      if (!track) return;
+
+      clearTimeout(switchTimer);
+      setActiveKey(index);
+
+      const wasPlaying = document.body.classList.contains("arm-playing") || !audioEl.paused;
+      audioEl.pause();
+      document.body.classList.remove("arm-playing");
+      vinylEl.classList.remove("is-spinning");
+      nowPlayingEl.textContent = `Changement de disque : ${track.title}…`;
+
+      const delay = wasPlaying ? 380 : 80;
+      switchTimer = setTimeout(() => startTrackAudio(track), delay);
+    }
+
+    async function loadRepoAudioFiles() {
+      if (window.location.protocol === "file:") {
+        return { tracks: FALLBACK_TRACKS, source: "local" };
+      }
+
+      // 1. Fichier statique liste.json (zéro quota API)
+      try {
+        const jsonRes = await fetch(`./liste.json?t=${Date.now()}`, { cache: "no-store" });
+        if (jsonRes.ok) {
+          const data = await jsonRes.json();
+          const list = Array.isArray(data) ? data : (Array.isArray(data.files) ? data.files : null);
+          if (list) {
+            const tracks = normalizeTracks(list);
+            writeCache(tracks);
+            return { tracks, source: "liste.json" };
+          }
+        }
+      } catch {
+        // Passe au cache ou à l'API
+      }
+
+      // 2. Cache localStorage (1 heure)
+      const cached = readCache();
+      if (cached && cached.length) {
+        return { tracks: cached, source: "cache local" };
+      }
+
+      // 3. API GitHub en dernier recours (principal / main)
+      const branches = ["principal", "main"];
+      for (const branch of branches) {
+        try {
+          const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/?ref=${branch}&t=${Date.now()}`;
+          const res = await fetch(apiUrl, { cache: "no-store" });
+          if (!res.ok) continue;
+          const items = await res.json();
+          if (!Array.isArray(items)) continue;
+
+          const audioNames = items
+            .filter((item) => item.type === "file" && AUDIO_EXT.test(item.name))
+            .map((item) => item.name);
+
+          const tracks = normalizeTracks(audioNames);
+          writeCache(tracks);
+          return { tracks, source: `GitHub (${branch})` };
+        } catch {
+          // Essaie la branche suivante
+        }
+      }
+
+      // 4. Liste de secours intégrée
+      return { tracks: FALLBACK_TRACKS, source: "secours (quota API)" };
+    }
+
+    function notifyParentHeight() {
+      if (!jukeboxEl) return;
+      const height = Math.ceil(jukeboxEl.getBoundingClientRect().height) + 24;
+      window.parent?.postMessage({ type: "JUKEBOX_HEIGHT", height }, "*");
+    }
+
+    async function init() {
+      const params = new URLSearchParams(window.location.search);
+      const filter = decodeURIComponent(params.get("filtre") || "");
+      filterBadgeEl.textContent = filter ? `Filtre : ${filter}` : "Filtre : tous";
+
+      const { tracks: allTracks, source } = await loadRepoAudioFiles();
+      filteredTracks = allTracks.filter((t) => {
+        if (!filter) return true;
+        return t.file.startsWith(filter) || t.file.startsWith(filter.replace(/^#/, ""));
+      });
+
+      keypadEl.innerHTML = "";
+      emptyEl.hidden = filteredTracks.length > 0;
+
+      if (source.includes("secours")) {
+        nowPlayingEl.textContent = "Liste de secours affichée (quota API GitHub atteint).";
+      } else if (!filteredTracks.length) {
+        nowPlayingEl.textContent = "Aucun fichier trouvé avec ce filtre.";
+      } else {
+        nowPlayingEl.textContent = `Sélectionnez un fichier (${source}).`;
+      }
+
+      filteredTracks.forEach((track, index) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "key-btn";
+        btn.setAttribute("aria-pressed", "false");
+        btn.innerHTML = `<span class="key-code">${track.code}</span><span class="key-title">${track.title}</span>`;
+        btn.addEventListener("click", () => playTrack(index));
+        keypadEl.appendChild(btn);
+      });
+
+      notifyParentHeight();
+    }
+
+    if (jukeboxEl && "ResizeObserver" in window) {
+      new ResizeObserver(() => notifyParentHeight()).observe(jukeboxEl);
+    }
+
+    audioEl.addEventListener("ended", stopAndReset);
+    window.addEventListener("resize", notifyParentHeight);
+    init();
+  </script>
+</body>
+</html>
