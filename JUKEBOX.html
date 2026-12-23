@@ -252,12 +252,9 @@
   </main>
 
   <script>
-    // Listez ici vos fichiers .m4a présents dans le même dossier
+    // Ajoutez ici uniquement les fichiers .m4a réellement présents dans le dossier
     const TRACKS = [
-      { file: "#S01-01-ouverture-ia.m4a", title: "Ouverture IA", code: "A1" },
-      { file: "#S01-02-resume-match.m4a", title: "Résumé du week-end", code: "A2" },
-      { file: "#S01-03-archive-1960.m4a", title: "Clin d'œil 1960", code: "B1" },
-      { file: "#S02-01-nouvel-outil.m4a", title: "Nouvel outil", code: "A1" }
+      { file: "#S01-01-ouverture-ia.m4a", title: "Ouverture IA", code: "A1" }
     ];
 
     const keypadEl = document.getElementById("jukeboxKeypad");
@@ -304,11 +301,29 @@
       });
     }
 
-    function renderKeypad(rawFilter = "") {
+    async function filterExistingTracks(tracks) {
+      if (window.location.protocol === "file:") return tracks;
+
+      const checks = await Promise.all(
+        tracks.map(async (track) => {
+          try {
+            const res = await fetch(encodeURI(track.file), { method: "HEAD" });
+            return res.ok ? track : null;
+          } catch {
+            return null;
+          }
+        })
+      );
+      return checks.filter(Boolean);
+    }
+
+    async function renderKeypad(rawFilter = "") {
       const filter = decodeURIComponent(rawFilter);
       filterBadgeEl.textContent = filter ? `Filtre : ${filter}` : "Filtre : tous";
 
-      filteredTracks = TRACKS.filter((t) => t.file.startsWith(filter));
+      const matches = TRACKS.filter((t) => t.file.startsWith(filter));
+      filteredTracks = await filterExistingTracks(matches);
+
       keypadEl.innerHTML = "";
       emptyEl.hidden = filteredTracks.length > 0;
 
