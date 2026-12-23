@@ -21,6 +21,12 @@
 
     * { box-sizing: border-box; }
 
+    html, body {
+      height: auto;
+      min-height: 0;
+      overflow-x: hidden;
+    }
+
     body {
       margin: 0;
       padding: 8px;
@@ -307,6 +313,7 @@
     const labelTitleEl = document.getElementById("labelTitle");
     const vinylEl = document.getElementById("vinyl");
     const audioEl = document.getElementById("audioPlayer");
+    const jukeboxEl = document.querySelector(".jukebox");
 
     let filteredTracks = [];
     let switchTimer = null;
@@ -466,7 +473,8 @@
     }
 
     function notifyParentHeight() {
-      const height = Math.ceil(document.documentElement.scrollHeight) + 16;
+      if (!jukeboxEl) return;
+      const height = Math.ceil(jukeboxEl.getBoundingClientRect().height) + 24;
       window.parent?.postMessage({ type: "JUKEBOX_HEIGHT", height }, "*");
     }
 
@@ -489,7 +497,7 @@
       } else if (!filteredTracks.length) {
         nowPlayingEl.textContent = "Aucun fichier trouvé avec ce filtre.";
       } else {
-        nowPlayingEl.textContent = "Sélectionnez un fichier sur le pavé ci-dessous.";
+        nowPlayingEl.textContent = `Sélectionnez un fichier (${source}).`;
       }
 
       filteredTracks.forEach((track, index) => {
@@ -503,6 +511,10 @@
       });
 
       notifyParentHeight();
+    }
+
+    if (jukeboxEl && "ResizeObserver" in window) {
+      new ResizeObserver(() => notifyParentHeight()).observe(jukeboxEl);
     }
 
     audioEl.addEventListener("ended", stopAndReset);
