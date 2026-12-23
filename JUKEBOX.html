@@ -246,15 +246,19 @@
 
     <section class="keypad-panel" aria-label="Fichiers audio">
       <div id="jukeboxKeypad" class="keypad-grid" role="group"></div>
-      <p id="keypadEmpty" class="keypad-empty" hidden>Aucun fichier .m4a ne correspond au filtre.</p>
+      <p id="keypadEmpty" class="keypad-empty" hidden>Aucun fichier audio (.mp3 / .m4a) ne correspond au filtre.</p>
       <audio id="audioPlayer"></audio>
     </section>
   </main>
 
   <script>
-    // Ajoutez ici uniquement les fichiers .m4a réellement présents dans le dossier
+    // Ajoutez ici vos fichiers .mp3 (et .m4a) présents dans le même dossier
     const TRACKS = [
-      { file: "#S01-01-ouverture-ia.m4a", title: "Ouverture IA", code: "A1" }
+      { file: "S01-01-ouverture-ia.m4a", title: "Ouverture IA", code: "A1" },
+      { file: "S01-BACH.mp3", title: "BACH", code: "A2" },
+      { file: "S01-HIERENCORE.mp3", title: "HIERENCORE", code: "A3" },
+      { file: "S01-STONE.mp3", title: "STONE", code: "A4" },
+      { file: "S01-TUTENVAS.mp3", title: "TUTENVAS", code: "A5" }
     ];
 
     const keypadEl = document.getElementById("jukeboxKeypad");
@@ -266,6 +270,10 @@
     const audioEl = document.getElementById("audioPlayer");
 
     let filteredTracks = [];
+
+    function audioUrl(filename) {
+      return encodeURI(filename).replace(/#/g, "%23");
+    }
 
     function setActiveKey(index) {
       keypadEl.querySelectorAll(".key-btn").forEach((btn, i) => {
@@ -293,7 +301,7 @@
       document.body.classList.add("arm-playing");
       vinylEl.classList.add("is-spinning");
 
-      audioEl.src = encodeURI(track.file);
+      audioEl.src = audioUrl(track.file);
       audioEl.play().catch(() => {
         nowPlayingEl.textContent = `Fichier introuvable : ${track.file}`;
         vinylEl.classList.remove("is-spinning");
@@ -307,7 +315,7 @@
       const checks = await Promise.all(
         tracks.map(async (track) => {
           try {
-            const res = await fetch(encodeURI(track.file), { method: "HEAD" });
+            const res = await fetch(audioUrl(track.file), { method: "HEAD" });
             return res.ok ? track : null;
           } catch {
             return null;
@@ -321,7 +329,12 @@
       const filter = decodeURIComponent(rawFilter);
       filterBadgeEl.textContent = filter ? `Filtre : ${filter}` : "Filtre : tous";
 
-      const matches = TRACKS.filter((t) => t.file.startsWith(filter));
+      const matches = TRACKS.filter(
+        (t) =>
+          !filter ||
+          t.file.startsWith(filter) ||
+          t.file.startsWith(filter.replace(/^#/, ""))
+      );
       filteredTracks = await filterExistingTracks(matches);
 
       keypadEl.innerHTML = "";
