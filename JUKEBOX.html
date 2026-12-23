@@ -246,15 +246,16 @@
 
     <section class="keypad-panel" aria-label="Fichiers audio">
       <div id="jukeboxKeypad" class="keypad-grid" role="group"></div>
-      <p id="keypadEmpty" class="keypad-empty" hidden>Aucun fichier .m4a ne correspond au filtre.</p>
+      <p id="keypadEmpty" class="keypad-empty" hidden>Aucun fichier audio ne correspond au filtre.</p>
       <audio id="audioPlayer"></audio>
     </section>
   </main>
 
   <script>
-    // Ajoutez ici uniquement les fichiers .m4a réellement présents dans le dossier
+    // Listez ici vos fichiers audio (< 25 Mo) présents dans le même dossier
     const TRACKS = [
-      { file: "#S01-01-ouverture-ia.m4a", title: "Ouverture IA", code: "A1" }
+      { file: "#S01-01-ouverture-ia.m4a", title: "Ouverture IA", code: "A1" },
+      { file: "#S01-N1R1.m4a", title: "Du National à la R1", code: "A2" }
     ];
 
     const keypadEl = document.getElementById("jukeboxKeypad");
@@ -266,6 +267,10 @@
     const audioEl = document.getElementById("audioPlayer");
 
     let filteredTracks = [];
+
+    function audioUrl(filename) {
+      return encodeURI(filename).replace(/#/g, "%23");
+    }
 
     function setActiveKey(index) {
       keypadEl.querySelectorAll(".key-btn").forEach((btn, i) => {
@@ -293,7 +298,7 @@
       document.body.classList.add("arm-playing");
       vinylEl.classList.add("is-spinning");
 
-      audioEl.src = encodeURI(track.file);
+      audioEl.src = audioUrl(track.file);
       audioEl.play().catch(() => {
         nowPlayingEl.textContent = `Fichier introuvable : ${track.file}`;
         vinylEl.classList.remove("is-spinning");
@@ -307,7 +312,7 @@
       const checks = await Promise.all(
         tracks.map(async (track) => {
           try {
-            const res = await fetch(encodeURI(track.file), { method: "HEAD" });
+            const res = await fetch(audioUrl(track.file), { method: "HEAD" });
             return res.ok ? track : null;
           } catch {
             return null;
