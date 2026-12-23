@@ -3,20 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jukebox 45 Tours — Années 60</title>
+  <title>Jukebox 45 Tours — Électrophone Rétro</title>
   <style>
     :root {
+      --walnut-dark: #2a1810;
+      --walnut-mid: #4c2d1e;
+      --walnut-light: #6d432e;
+      --brushed-top: #f2eee6;
+      --brushed-bottom: #cbc4b6;
       --chrome-light: #ffffff;
-      --chrome-mid: #bfc9d4;
-      --chrome-dark: #54606d;
-      --neon-cyan: #38f2ff;
-      --neon-coral: #ff5e4d;
-      --neon-amber: #ffbe3b;
-      --cabinet-dark: #1d1416;
-      --cabinet-mid: #332024;
-      --ivory-top: #fff9ec;
-      --ivory-bottom: #e8d5b3;
-      --ink: #241612;
+      --chrome-mid: #c5cdd5;
+      --amber: #f59e0b;
+      --coral: #d9483b;
+      --ink: #241711;
     }
 
     * { box-sizing: border-box; }
@@ -31,10 +30,7 @@
       margin: 0;
       padding: 8px;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(56, 242, 255, 0.14), transparent 55%),
-        radial-gradient(circle at 15% 80%, rgba(255, 94, 77, 0.12), transparent 50%),
-        #0c090b;
+      background: transparent;
       color: #fff3dc;
       display: flex;
       justify-content: center;
@@ -43,29 +39,23 @@
     .jukebox {
       width: 100%;
       max-width: 720px;
-      border-radius: 72px 72px 28px 28px;
-      padding: 20px 22px 24px;
-      background: linear-gradient(180deg, var(--cabinet-mid) 0%, var(--cabinet-dark) 100%);
-      border: 4px solid var(--chrome-mid);
+      border-radius: 36px 36px 26px 26px;
+      padding: 18px 20px 22px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.03) 0px,
+          rgba(255, 255, 255, 0.03) 2px,
+          transparent 2px,
+          transparent 14px
+        ),
+        linear-gradient(180deg, var(--walnut-light) 0%, var(--walnut-mid) 35%, var(--walnut-dark) 100%);
+      border: 3px solid #966a4a;
       box-shadow:
-        0 0 0 2px #1a1d21,
-        0 0 24px rgba(56, 242, 255, 0.22),
-        0 18px 42px rgba(0, 0, 0, 0.72);
+        inset 0 2px 3px rgba(255, 232, 200, 0.3),
+        0 16px 38px rgba(0, 0, 0, 0.55);
       position: relative;
       overflow: hidden;
-    }
-
-    .jukebox::before {
-      content: "";
-      position: absolute;
-      inset: 8px 10px auto;
-      height: 120px;
-      border-radius: 66px 66px 18px 18px;
-      border-top: 4px solid var(--neon-cyan);
-      border-left: 3px solid var(--neon-coral);
-      border-right: 3px solid var(--neon-coral);
-      box-shadow: 0 0 16px rgba(56, 242, 255, 0.45);
-      pointer-events: none;
     }
 
     .jukebox-header {
@@ -74,20 +64,19 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px 18px;
+      padding: 11px 18px;
       border-radius: 999px;
-      background: linear-gradient(180deg, #3c4752 0%, #171c21 100%);
+      background: linear-gradient(180deg, #faf7f0 0%, #d3cbc0 100%);
       border: 2px solid var(--chrome-light);
-      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.6), 0 6px 16px rgba(0, 0, 0, 0.5);
-      margin-bottom: 18px;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.85), 0 5px 14px rgba(0, 0, 0, 0.35);
+      margin-bottom: 16px;
     }
 
     .brand {
       font-size: 0.96rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--neon-amber);
-      text-shadow: 0 0 10px rgba(255, 190, 59, 0.6);
+      color: #2d1c14;
       font-weight: 800;
     }
 
@@ -95,99 +84,192 @@
       font-size: 0.8rem;
       padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(56, 242, 255, 0.14);
-      border: 1px solid var(--neon-cyan);
-      color: #c8fbff;
-      font-weight: 600;
+      background: #2b1d15;
+      color: #ffd166;
+      font-weight: 700;
+      letter-spacing: 0.04em;
     }
 
+    /* Plateau rétro clair pour faire ressortir le vinyle noir */
     .stage {
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 14px;
-      padding: 20px;
+      padding: 22px 18px 18px;
       border-radius: 22px;
       background:
-        radial-gradient(circle at 50% 35%, rgba(255, 190, 59, 0.14), transparent 60%),
-        #120c0e;
-      border: 2px solid rgba(255, 190, 59, 0.45);
-      margin-bottom: 18px;
+        radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.85) 0%, rgba(236, 232, 223, 0.28) 52%, transparent 75%),
+        linear-gradient(180deg, var(--brushed-top) 0%, var(--brushed-bottom) 100%);
+      border: 2px solid #f7f4ec;
+      box-shadow:
+        inset 0 2px 10px rgba(0, 0, 0, 0.16),
+        0 8px 20px rgba(0, 0, 0, 0.38);
+      margin-bottom: 16px;
+      color: var(--ink);
     }
 
     .turntable-wrap {
       position: relative;
-      width: 244px;
-      height: 244px;
+      width: 268px;
+      height: 268px;
       display: grid;
       place-items: center;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ece9e2 62%, #b5bcc3 96%, #7d858e 100%);
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.32),
+        inset 0 2px 6px rgba(255, 255, 255, 0.9);
+      border: 4px solid #fdfbf6;
     }
 
     .vinyl {
-      width: 226px;
-      height: 226px;
+      width: 232px;
+      height: 232px;
       border-radius: 50%;
-      background: repeating-radial-gradient(
-        circle,
-        #151515 0px,
-        #151515 2px,
-        #2b2b2b 3px,
-        #131313 4px
-      );
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75);
+      background:
+        conic-gradient(
+          from 35deg,
+          rgba(255, 255, 255, 0.16) 0deg,
+          rgba(255, 255, 255, 0) 28deg,
+          rgba(255, 255, 255, 0.13) 180deg,
+          rgba(255, 255, 255, 0) 208deg
+        ),
+        repeating-radial-gradient(
+          circle,
+          #121212 0px,
+          #121212 2px,
+          #282828 3px,
+          #101010 4px
+        );
+      box-shadow:
+        0 10px 22px rgba(0, 0, 0, 0.55),
+        0 0 0 2px #050505;
       display: grid;
       place-items: center;
+      animation: spin 1.33s linear infinite;
+      animation-play-state: paused;
     }
 
-    .vinyl.is-spinning { animation: spin 1.33s linear infinite; }
+    .vinyl.is-spinning { animation-play-state: running; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .label {
-      width: 84px;
-      height: 84px;
+      width: 86px;
+      height: 86px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #ffe37a 0%, #f59e0b 85%);
-      color: var(--ink);
+      background: radial-gradient(circle at 35% 30%, #ffe68a 0%, #f59e0b 75%, #d97706 100%);
+      color: #24160e;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
       padding: 8px;
       font-weight: 800;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       line-height: 1.15;
       border: 3px solid #141414;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.45);
+      position: relative;
+    }
+
+    .label::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #d7d4cc;
+      border: 2px solid #2b2623;
+      bottom: 8px;
     }
 
     .tonearm-svg {
       position: absolute;
       top: -6px;
       right: -12px;
-      width: 112px;
-      height: 192px;
-      transform-origin: 78px 26px;
+      width: 118px;
+      height: 204px;
+      transform-origin: 82px 28px;
       transform: rotate(-34deg);
       transition: transform 0.36s cubic-bezier(0.32, 0.9, 0.35, 1.05);
       pointer-events: none;
-      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.65));
+      filter: drop-shadow(0 5px 7px rgba(0, 0, 0, 0.45));
     }
 
     body.arm-playing .tonearm-svg { transform: rotate(9deg); }
 
     .now-playing {
       font-size: 0.9rem;
-      color: #ffe8c2;
+      font-weight: 700;
+      color: #2f1f17;
       text-align: center;
+    }
+
+    .transport-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .transport-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 2px solid #5b3a29;
+      background: linear-gradient(180deg, #fffaf0 0%, #e5d2b3 100%);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #5b3a29, 0 5px 12px rgba(0, 0, 0, 0.2);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+    }
+
+    .transport-btn:hover:not(:disabled) {
+      background: linear-gradient(180deg, #fffdf7 0%, #f1dfc0 100%);
+    }
+
+    .transport-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #5b3a29;
+    }
+
+    .transport-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .transport-btn.is-paused {
+      background: linear-gradient(180deg, #ffd166 0%, #f59e0b 100%);
+      border-color: #9a5200;
+      box-shadow: 0 3px 0 #9a5200;
+    }
+
+    .time-readout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #2c1e16;
+      background: rgba(255, 255, 255, 0.78);
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(44, 30, 22, 0.25);
     }
 
     .keypad-panel {
       position: relative;
       padding: 16px;
       border-radius: 18px;
-      background: linear-gradient(180deg, #272d33 0%, #14171b 100%);
-      border: 2px solid var(--chrome-mid);
-      margin-bottom: 16px;
+      background: #1f140f;
+      border: 2px solid #966a4a;
+      margin-bottom: 14px;
     }
 
     .keypad-grid {
@@ -201,31 +283,31 @@
       align-items: center;
       gap: 10px;
       padding: 10px 12px;
-      border: 2px solid #d9b679;
+      border: 2px solid #d9be93;
       border-radius: 10px;
-      background: linear-gradient(180deg, var(--ivory-top) 0%, var(--ivory-bottom) 100%);
+      background: linear-gradient(180deg, #fffaf0 0%, #e7d4b3 100%);
       color: var(--ink);
       font: inherit;
       text-align: left;
       cursor: pointer;
-      box-shadow: 0 4px 0 #8a6437, 0 6px 14px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 4px 0 #7a5438, 0 6px 12px rgba(0, 0, 0, 0.45);
       transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
 
     .key-btn[aria-pressed="true"],
     .key-btn.is-active {
       transform: translateY(3px);
-      box-shadow: 0 1px 0 #6b4c28, 0 0 18px rgba(255, 94, 77, 0.75);
-      background: linear-gradient(180deg, #fff5dc 0%, #ffc870 100%);
-      border-color: var(--neon-coral);
+      box-shadow: 0 1px 0 #5b3a29, 0 0 16px rgba(245, 158, 11, 0.65);
+      background: linear-gradient(180deg, #fff0c2 0%, #ffc45e 100%);
+      border-color: var(--coral);
     }
 
     .key-code {
       flex: 0 0 auto;
       padding: 3px 7px;
       border-radius: 5px;
-      background: #1b2026;
-      color: var(--neon-cyan);
+      background: #2b1d15;
+      color: #ffd166;
       font-weight: 800;
       font-size: 0.82rem;
     }
@@ -241,23 +323,23 @@
     .keypad-empty {
       margin: 0;
       font-size: 0.9rem;
-      color: var(--neon-amber);
+      color: #ffd166;
       text-align: center;
     }
 
     .grille {
-      height: 36px;
+      height: 34px;
       border-radius: 12px;
-      border: 2px solid var(--chrome-dark);
+      border: 2px solid #966a4a;
       background:
         repeating-linear-gradient(
           90deg,
-          rgba(255, 190, 59, 0.35) 0px,
-          rgba(255, 190, 59, 0.35) 3px,
+          rgba(255, 209, 102, 0.35) 0px,
+          rgba(255, 209, 102, 0.35) 3px,
           transparent 3px,
           transparent 12px
         ),
-        linear-gradient(180deg, #2d1b1e 0%, #160e10 100%);
+        linear-gradient(180deg, #3b2318 0%, #1c110c 100%);
     }
   </style>
 </head>
@@ -268,24 +350,29 @@
       <div id="filterBadge" class="filter-badge">Filtre : tous</div>
     </header>
 
-    <section class="stage" aria-label="Platine vinyle">
+    <section class="stage" aria-label="Platine vinyle rétro">
       <div class="turntable-wrap">
         <div id="vinyl" class="vinyl">
           <div id="labelTitle" class="label">Prêt</div>
         </div>
-        <svg class="tonearm-svg" viewBox="0 0 110 190" aria-hidden="true">
-          <circle cx="78" cy="26" r="16" fill="#dce4ec" stroke="#54606d" stroke-width="3" />
-          <path d="M78 36 C76 92, 54 126, 26 168" fill="none" stroke="#f4f8fc" stroke-width="6" stroke-linecap="round" />
-          <rect x="16" y="162" width="18" height="12" rx="2" transform="rotate(32 25 168)" fill="#ff5e4d" />
+        <svg class="tonearm-svg" viewBox="0 0 118 204" aria-hidden="true">
+          <circle cx="82" cy="28" r="18" fill="#d7dde3" stroke="#57606a" stroke-width="3" />
+          <circle cx="82" cy="28" r="6" fill="#4b525a" />
+          <path d="M82 38 C80 96, 56 134, 28 178" fill="none" stroke="#f3f6f8" stroke-width="7" stroke-linecap="round" />
+          <rect x="17" y="170" width="20" height="14" rx="2" transform="rotate(32 27 177)" fill="#d9483b" />
         </svg>
       </div>
       <div id="nowPlaying" class="now-playing">Chargement des fichiers audio…</div>
+      <div class="transport-bar">
+        <button id="pauseBtn" class="transport-btn" type="button" disabled>⏸ Pause</button>
+        <span id="timeReadout" class="time-readout">00:00 / 00:00</span>
+      </div>
     </section>
 
     <section class="keypad-panel" aria-label="Fichiers audio">
       <div id="jukeboxKeypad" class="keypad-grid" role="group"></div>
       <p id="keypadEmpty" class="keypad-empty" hidden>Aucun fichier audio (.mp3 / .m4a) ne correspond au filtre.</p>
-      <audio id="audioPlayer"></audio>
+      <audio id="audioPlayer" preload="metadata"></audio>
     </section>
 
     <div class="grille" aria-hidden="true"></div>
@@ -296,7 +383,7 @@
     const GITHUB_REPO = "JUKE-BOX";
     const AUDIO_EXT = /\.(mp3|m4a|aac|ogg|wav)$/i;
     const CACHE_KEY = `jukebox_tracks_${GITHUB_OWNER}_${GITHUB_REPO}`;
-    const CACHE_TTL_MS = 60 * 60 * 1000; // 1 heure
+    const CACHE_TTL_MS = 60 * 60 * 1000;
 
     const FALLBACK_TRACKS = [
       { file: "S01-01-ouverture-ia.m4a", title: "Ouverture IA", code: "A1" },
@@ -313,9 +400,12 @@
     const labelTitleEl = document.getElementById("labelTitle");
     const vinylEl = document.getElementById("vinyl");
     const audioEl = document.getElementById("audioPlayer");
+    const pauseBtn = document.getElementById("pauseBtn");
+    const timeReadout = document.getElementById("timeReadout");
     const jukeboxEl = document.querySelector(".jukebox");
 
     let filteredTracks = [];
+    let currentTrack = null;
     let switchTimer = null;
 
     function audioUrl(filename) {
@@ -333,6 +423,34 @@
         .replace(/^#?S\d+-/i, "")
         .replace(/[-_]+/g, " ")
         .trim() || filename;
+    }
+
+    function formatTime(seconds) {
+      if (!Number.isFinite(seconds) || seconds < 0) return "00:00";
+      const m = Math.floor(seconds / 60);
+      const s = Math.floor(seconds % 60);
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateTimeReadout() {
+      timeReadout.textContent = `${formatTime(audioEl.currentTime)} / ${formatTime(audioEl.duration)}`;
+    }
+
+    function updatePauseButton() {
+      if (!currentTrack) {
+        pauseBtn.disabled = true;
+        pauseBtn.textContent = "⏸ Pause";
+        pauseBtn.classList.remove("is-paused");
+        return;
+      }
+      pauseBtn.disabled = false;
+      if (audioEl.paused) {
+        pauseBtn.textContent = "▶ Reprendre";
+        pauseBtn.classList.add("is-paused");
+      } else {
+        pauseBtn.textContent = "⏸ Pause";
+        pauseBtn.classList.remove("is-paused");
+      }
     }
 
     function normalizeTracks(rawList) {
@@ -366,9 +484,7 @@
           timestamp: Date.now(),
           tracks
         }));
-      } catch {
-        // Ignore si le stockage est indisponible ou plein
-      }
+      } catch {}
     }
 
     function setActiveKey(index) {
@@ -384,21 +500,29 @@
       vinylEl.classList.remove("is-spinning");
       document.body.classList.remove("arm-playing");
       setActiveKey(-1);
+      currentTrack = null;
       labelTitleEl.textContent = "Prêt";
       nowPlayingEl.textContent = "Lecture terminée.";
+      timeReadout.textContent = "00:00 / 00:00";
+      updatePauseButton();
     }
 
     function startTrackAudio(track) {
+      currentTrack = track;
       labelTitleEl.textContent = track.title;
       nowPlayingEl.textContent = `Lecture : ${track.file}`;
       document.body.classList.add("arm-playing");
-      vinylEl.classList.add("is-spinning");
 
       audioEl.src = audioUrl(track.file);
-      audioEl.play().catch(() => {
+      audioEl.currentTime = 0;
+      audioEl.play().then(() => {
+        vinylEl.classList.add("is-spinning");
+        updatePauseButton();
+      }).catch(() => {
         nowPlayingEl.textContent = `Fichier introuvable : ${track.file}`;
         vinylEl.classList.remove("is-spinning");
         document.body.classList.remove("arm-playing");
+        updatePauseButton();
       });
     }
 
@@ -419,12 +543,29 @@
       switchTimer = setTimeout(() => startTrackAudio(track), delay);
     }
 
+    pauseBtn.addEventListener("click", () => {
+      if (!currentTrack) return;
+
+      if (audioEl.paused) {
+        audioEl.play().then(() => {
+          document.body.classList.add("arm-playing");
+          vinylEl.classList.add("is-spinning");
+          nowPlayingEl.textContent = `Lecture : ${currentTrack.file}`;
+          updatePauseButton();
+        }).catch(() => {});
+      } else {
+        audioEl.pause();
+        vinylEl.classList.remove("is-spinning");
+        nowPlayingEl.textContent = `En pause : ${currentTrack.file}`;
+        updatePauseButton();
+      }
+    });
+
     async function loadRepoAudioFiles() {
       if (window.location.protocol === "file:") {
         return { tracks: FALLBACK_TRACKS, source: "local" };
       }
 
-      // 1. Fichier statique liste.json (zéro quota API)
       try {
         const jsonRes = await fetch(`./liste.json?t=${Date.now()}`, { cache: "no-store" });
         if (jsonRes.ok) {
@@ -436,19 +577,14 @@
             return { tracks, source: "liste.json" };
           }
         }
-      } catch {
-        // Passe au cache ou à l'API
-      }
+      } catch {}
 
-      // 2. Cache localStorage (1 heure)
       const cached = readCache();
       if (cached && cached.length) {
         return { tracks: cached, source: "cache local" };
       }
 
-      // 3. API GitHub en dernier recours (principal / main)
-      const branches = ["principal", "main"];
-      for (const branch of branches) {
+      for (const branch of ["principal", "main"]) {
         try {
           const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/?ref=${branch}&t=${Date.now()}`;
           const res = await fetch(apiUrl, { cache: "no-store" });
@@ -463,12 +599,9 @@
           const tracks = normalizeTracks(audioNames);
           writeCache(tracks);
           return { tracks, source: `GitHub (${branch})` };
-        } catch {
-          // Essaie la branche suivante
-        }
+        } catch {}
       }
 
-      // 4. Liste de secours intégrée
       return { tracks: FALLBACK_TRACKS, source: "secours (quota API)" };
     }
 
@@ -510,6 +643,7 @@
         keypadEl.appendChild(btn);
       });
 
+      updatePauseButton();
       notifyParentHeight();
     }
 
@@ -517,6 +651,8 @@
       new ResizeObserver(() => notifyParentHeight()).observe(jukeboxEl);
     }
 
+    audioEl.addEventListener("timeupdate", updateTimeReadout);
+    audioEl.addEventListener("loadedmetadata", updateTimeReadout);
     audioEl.addEventListener("ended", stopAndReset);
     window.addEventListener("resize", notifyParentHeight);
     init();
