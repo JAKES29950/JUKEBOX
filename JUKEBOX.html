@@ -289,6 +289,8 @@
     const GITHUB_OWNER = "JAKES29950";
     const GITHUB_REPO = "JUKE-BOX";
     const AUDIO_EXT = /\.(mp3|m4a|aac|ogg|wav)$/i;
+    const CACHE_KEY = `jukebox_tracks_${GITHUB_OWNER}_${GITHUB_REPO}`;
+    const CACHE_TTL_MS = 60 * 60 * 1000; // 1 heure
 
     const FALLBACK_TRACKS = [
       { file: "S01-01-ouverture-ia.m4a", title: "Ouverture IA", code: "A1" },
@@ -324,6 +326,42 @@
         .replace(/^#?S\d+-/i, "")
         .replace(/[-_]+/g, " ")
         .trim() || filename;
+    }
+
+    function normalizeTracks(rawList) {
+      return rawList
+        .map((item) => (typeof item === "string" ? item : (item.file || item.name || "")))
+        .filter((name) => AUDIO_EXT.test(name))
+        .sort((a, b) => a.localeCompare(b, "fr"))
+        .map((name, idx) => ({
+          file: name,
+          title: formatTitle(name),
+          code: buildCode(idx)
+        }));
+    }
+
+    function readCache() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.tracks) || !parsed.timestamp) return null;
+        if (Date.now() - parsed.timestamp > CACHE_TTL_MS) return null;
+        return parsed.tracks;
+      } catch {
+        return null;
+      }
+    }
+
+    function writeCache(tracks) {
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({
+          timestamp: Date.now(),
+          tracks
+        }));
+      } catch {
+        // Ignore si le stockage est indisponible ou plein
+      }
     }
 
     function setActiveKey(index) {
@@ -379,6 +417,29 @@
         return { tracks: FALLBACK_TRACKS, source: "local" };
       }
 
+      // 1. Fichier statique liste.json (zéro quota API)
+      try {
+        const jsonRes = await fetch(`./liste.json?t=${Date.now()}`, { cache: "no-store" });
+        if (jsonRes.ok) {
+          const data = await jsonRes.json();
+          const list = Array.isArray(data) ? data : (Array.isArray(data.files) ? data.files : null);
+          if (list) {
+            const tracks = normalizeTracks(list);
+            writeCache(tracks);
+            return { tracks, source: "liste.json" };
+          }
+        }
+      } catch {
+        // Passe au cache ou à l'API
+      }
+
+      // 2. Cache localStorage (1 heure)
+      const cached = readCache();
+      if (cached && cached.length) {
+        return { tracks: cached, source: "cache local" };
+      }
+
+      // 3. API GitHub en dernier recours (principal / main)
       const branches = ["principal", "main"];
       for (const branch of branches) {
         try {
@@ -388,21 +449,19 @@
           const items = await res.json();
           if (!Array.isArray(items)) continue;
 
-          const tracks = items
+          const audioNames = items
             .filter((item) => item.type === "file" && AUDIO_EXT.test(item.name))
-            .sort((a, b) => a.name.localeCompare(b.name, "fr"))
-            .map((item, idx) => ({
-              file: item.name,
-              title: formatTitle(item.name),
-              code: buildCode(idx)
-            }));
+            .map((item) => item.name);
 
+          const tracks = normalizeTracks(audioNames);
+          writeCache(tracks);
           return { tracks, source: `GitHub (${branch})` };
         } catch {
           // Essaie la branche suivante
         }
       }
 
+      // 4. Liste de secours intégrée
       return { tracks: FALLBACK_TRACKS, source: "secours (quota API)" };
     }
 
