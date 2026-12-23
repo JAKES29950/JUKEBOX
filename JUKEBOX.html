@@ -8,6 +8,7 @@
     :root {
       --wood-dark: #24160e;
       --wood-mid: #3d2518;
+      --brass: #d4af6e;
       --brass-bright: #f5d38e;
       --ivory-top: #fbf4e6;
       --ivory-bottom: #e5d2b0;
@@ -15,7 +16,9 @@
       --ink: #221710;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -102,8 +105,13 @@
       place-items: center;
     }
 
-    .vinyl.is-spinning { animation: spin 1.33s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
+    .vinyl.is-spinning {
+      animation: spin 1.33s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
 
     .label {
       width: 82px;
@@ -134,7 +142,9 @@
       pointer-events: none;
     }
 
-    body.arm-playing .tonearm-svg { transform: rotate(8deg); }
+    body.arm-playing .tonearm-svg {
+      transform: rotate(8deg);
+    }
 
     .now-playing {
       font-size: 0.9rem;
@@ -151,7 +161,7 @@
 
     .keypad-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
       gap: 10px;
     }
 
@@ -217,33 +227,34 @@
         <div id="vinyl" class="vinyl">
           <div id="labelTitle" class="label">Prêt</div>
         </div>
+
         <svg class="tonearm-svg" viewBox="0 0 110 190" aria-hidden="true">
           <circle cx="78" cy="26" r="16" fill="#d4af6e" stroke="#5e4621" stroke-width="3" />
-          <path d="M78 36 C76 92, 54 126, 26 168" fill="none" stroke="#e8d3a2" stroke-width="6" stroke-linecap="round" />
+          <path
+            d="M78 36 C76 92, 54 126, 26 168"
+            fill="none"
+            stroke="#e8d3a2"
+            stroke-width="6"
+            stroke-linecap="round"
+          />
           <rect x="16" y="162" width="18" height="12" rx="2" transform="rotate(32 25 168)" fill="#b88d46" />
         </svg>
       </div>
-      <div id="nowPlaying" class="now-playing">Chargement des fichiers audio…</div>
+
+      <div id="nowPlaying" class="now-playing">Sélectionnez un fichier sur le pavé ci-dessous.</div>
     </section>
 
     <section class="keypad-panel" aria-label="Fichiers audio">
       <div id="jukeboxKeypad" class="keypad-grid" role="group"></div>
-      <p id="keypadEmpty" class="keypad-empty" hidden>Aucun fichier audio ne correspond au filtre.</p>
+      <p id="keypadEmpty" class="keypad-empty" hidden>Aucun fichier .m4a ne correspond au filtre.</p>
       <audio id="audioPlayer"></audio>
     </section>
   </main>
 
   <script>
-    const GITHUB_OWNER = "JAKES29950";
-    const GITHUB_REPO = "JUKE-BOX";
-    const AUDIO_EXT = /\.(mp3|m4a|aac|ogg|wav)$/i;
-
-    const FALLBACK_TRACKS = [
-      { file: "S01-01-ouverture-ia.m4a", title: "Ouverture IA", code: "A1" },
-      { file: "S01-BACH.mp3", title: "BACH", code: "A2" },
-      { file: "S01-HIERENCORE.mp3", title: "HIERENCORE", code: "A3" },
-      { file: "S01-STONE.mp3", title: "STONE", code: "A4" },
-      { file: "S01-TUTENVAS.mp3", title: "TUTENVAS", code: "A5" }
+    // Ajoutez ici uniquement les fichiers .m4a réellement présents dans le dossier
+    const TRACKS = [
+      { file: "#S01-01-ouverture-ia.m4a", title: "Ouverture IA", code: "A1" }
     ];
 
     const keypadEl = document.getElementById("jukeboxKeypad");
@@ -255,23 +266,6 @@
     const audioEl = document.getElementById("audioPlayer");
 
     let filteredTracks = [];
-
-    function audioUrl(filename) {
-      return encodeURI(filename).replace(/#/g, "%23");
-    }
-
-    function buildCode(index) {
-      const banks = ["A", "B", "C", "D"];
-      return `${banks[Math.floor(index / 6) % banks.length]}${(index % 6) + 1}`;
-    }
-
-    function formatTitle(filename) {
-      return filename
-        .replace(AUDIO_EXT, "")
-        .replace(/^#?S\d+-/i, "")
-        .replace(/[-_]+/g, " ")
-        .trim();
-    }
 
     function setActiveKey(index) {
       keypadEl.querySelectorAll(".key-btn").forEach((btn, i) => {
@@ -295,52 +289,43 @@
 
       setActiveKey(index);
       labelTitleEl.textContent = track.title;
-      nowPlayingEl.textContent = `Lecture : ${track.file}`;
+      nowPlayingEl.textContent = `Lecture : ${track.title}`;
       document.body.classList.add("arm-playing");
       vinylEl.classList.add("is-spinning");
 
-      audioEl.src = audioUrl(track.file);
+      audioEl.src = encodeURI(track.file);
       audioEl.play().catch(() => {
-        nowPlayingEl.textContent = `Impossible de lire : ${track.file}`;
+        nowPlayingEl.textContent = `Fichier introuvable : ${track.file}`;
         vinylEl.classList.remove("is-spinning");
         document.body.classList.remove("arm-playing");
       });
     }
 
-    async function loadRepoAudioFiles() {
-      try {
-        const url = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/`;
-        const res = await fetch(url, { cache: "no-store" });
-        if (!res.ok) throw new Error("API GitHub indisponible");
-        const items = await res.json();
-        return items
-          .filter((item) => item.type === "file" && AUDIO_EXT.test(item.name))
-          .map((item, idx) => ({
-            file: item.name,
-            title: formatTitle(item.name),
-            code: buildCode(idx)
-          }));
-      } catch {
-        return FALLBACK_TRACKS;
-      }
+    async function filterExistingTracks(tracks) {
+      if (window.location.protocol === "file:") return tracks;
+
+      const checks = await Promise.all(
+        tracks.map(async (track) => {
+          try {
+            const res = await fetch(encodeURI(track.file), { method: "HEAD" });
+            return res.ok ? track : null;
+          } catch {
+            return null;
+          }
+        })
+      );
+      return checks.filter(Boolean);
     }
 
-    async function init() {
-      const params = new URLSearchParams(window.location.search);
-      const filter = decodeURIComponent(params.get("filtre") || "");
+    async function renderKeypad(rawFilter = "") {
+      const filter = decodeURIComponent(rawFilter);
       filterBadgeEl.textContent = filter ? `Filtre : ${filter}` : "Filtre : tous";
 
-      const allTracks = await loadRepoAudioFiles();
-      filteredTracks = allTracks.filter((t) => {
-        if (!filter) return true;
-        return t.file.startsWith(filter) || t.file.startsWith(filter.replace(/^#/, ""));
-      });
+      const matches = TRACKS.filter((t) => t.file.startsWith(filter));
+      filteredTracks = await filterExistingTracks(matches);
 
       keypadEl.innerHTML = "";
       emptyEl.hidden = filteredTracks.length > 0;
-      nowPlayingEl.textContent = filteredTracks.length
-        ? "Sélectionnez un fichier sur le pavé ci-dessous."
-        : "Aucun fichier trouvé avec ce filtre.";
 
       filteredTracks.forEach((track, index) => {
         const btn = document.createElement("button");
@@ -354,7 +339,9 @@
     }
 
     audioEl.addEventListener("ended", stopAndReset);
-    init();
+
+    const params = new URLSearchParams(window.location.search);
+    renderKeypad(params.get("filtre") || "");
   </script>
 </body>
 </html>
