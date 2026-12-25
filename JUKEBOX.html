@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jukebox 45 Tours — Électrophone Rétro</title>
+
+  <!-- Favicon 45 tours universel (intégré en SVG) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23121212' stroke='%23333' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23282828' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23282828' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23f59e0b' stroke='%23141414' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%23f2eee6' stroke='%232b2623' stroke-width='1.5'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23121212'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23f59e0b'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%23f2eee6'/%3E%3C/svg%3E" />
+
   <style>
     :root {
       --walnut-dark: #2a1810;
@@ -61,6 +66,7 @@
     .jukebox-header {
       position: relative;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
@@ -80,6 +86,13 @@
       font-weight: 800;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .filter-badge {
       font-size: 0.8rem;
       padding: 4px 12px;
@@ -88,6 +101,27 @@
       color: #ffd166;
       font-weight: 700;
       letter-spacing: 0.04em;
+    }
+
+    .dir-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #5b3a29;
+      background: linear-gradient(180deg, #ffe6a7 0%, #f59e0b 100%);
+      color: #241711;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #7a5438;
+      transition: transform 0.08s ease;
+    }
+
+    .dir-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 #7a5438;
     }
 
     /* Plateau rétro clair pour faire ressortir le vinyle noir */
@@ -341,13 +375,213 @@
         ),
         linear-gradient(180deg, #3b2318 0%, #1c110c 100%);
     }
+
+    /* Modale Répertoire (protégée par mot de passe) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 9, 6, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #faf7f0 0%, #e7dfd2 100%);
+      color: var(--ink);
+      border-radius: 22px;
+      border: 3px solid #966a4a;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #2d1c14;
+    }
+
+    .close-btn {
+      border: none;
+      background: #2b1d15;
+      color: #ffd166;
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .auth-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .auth-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-input {
+      flex: 1 1 200px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 2px solid #b59a7a;
+      font: inherit;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .modal-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 2px solid #5b3a29;
+      background: linear-gradient(180deg, #ffe6a7 0%, #f59e0b 100%);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .modal-btn.secondary {
+      background: linear-gradient(180deg, #fffaf0 0%, #dfd3be 100%);
+    }
+
+    .modal-btn.danger {
+      background: linear-gradient(180deg, #f8897e 0%, #d9483b 100%);
+      color: #fff;
+      border-color: #7c1f17;
+    }
+
+    .auth-error {
+      color: #b91c1c;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .token-box {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1.5px solid #c9b498;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .token-box label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #2d1c14;
+    }
+
+    .token-status {
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin: 0;
+      color: #5b3a29;
+    }
+
+    .token-status.is-ok {
+      color: #166534;
+    }
+
+    .upload-box {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px dashed #966a4a;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .upload-box label {
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .dir-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .dir-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: #fff;
+      border-radius: 10px;
+      border: 1px solid #cbb9a0;
+    }
+
+    .dir-item-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      word-break: break-all;
+      flex: 1 1 180px;
+    }
+
+    .dir-item-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .modal-note {
+      font-size: 0.76rem;
+      color: #5b3a29;
+      margin: 0 0 10px;
+      line-height: 1.4;
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
   </style>
 </head>
 <body>
   <main class="jukebox">
     <header class="jukebox-header">
       <div class="brand">Select-O-Matic 60</div>
-      <div id="filterBadge" class="filter-badge">Filtre : tous</div>
+      <div class="header-actions">
+        <div id="filterBadge" class="filter-badge">Filtre : tous</div>
+        <button id="openDirBtn" class="dir-btn" type="button" title="Gérer le répertoire de la série">
+          📁 Répertoire
+        </button>
+      </div>
     </header>
 
     <section class="stage" aria-label="Platine vinyle rétro">
@@ -378,12 +612,65 @@
     <div class="grille" aria-hidden="true"></div>
   </main>
 
+  <!-- Modale Répertoire protégée par mot de passe -->
+  <div id="dirModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="dirModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="dirModalTitle" class="modal-title">📁 Répertoire de la série</h2>
+        <button id="closeDirBtn" class="close-btn" type="button" aria-label="Fermer">✕</button>
+      </div>
+
+      <!-- Étape 1 : Mot de passe -->
+      <form id="authForm" class="auth-box">
+        <label for="dirPassword">Entrez le mot de passe pour gérer les fichiers :</label>
+        <div class="auth-row">
+          <input id="dirPassword" class="modal-input" type="password" placeholder="Mot de passe" autocomplete="off" />
+          <button class="modal-btn" type="submit">Déverrouiller</button>
+        </div>
+        <p id="authError" class="auth-error" hidden>Mot de passe incorrect.</p>
+      </form>
+
+      <!-- Étape 2 : Gestion des fichiers + Sync GitHub -->
+      <div id="dirManager" hidden>
+        <p id="dirSeriesInfo" class="modal-note"></p>
+
+        <div class="token-box">
+          <label for="ghTokenInput">Token GitHub (sync automatique de <code>liste.json</code>) :</label>
+          <div class="auth-row">
+            <input id="ghTokenInput" class="modal-input" type="password" placeholder="github_pat_..." autocomplete="off" />
+            <button id="saveTokenBtn" class="modal-btn" type="button">Enregistrer</button>
+          </div>
+          <p id="tokenStatus" class="token-status">Aucun token enregistré (mode local uniquement).</p>
+        </div>
+
+        <div class="upload-box">
+          <label for="fileUpload">Transférer un nouveau fichier audio (le préfixe de la série sera appliqué automatiquement) :</label>
+          <input id="fileUpload" type="file" accept=".mp3,.m4a,.aac,.ogg,.wav,audio/*" />
+        </div>
+
+        <div id="dirList" class="dir-list"></div>
+
+        <p class="modal-note">
+          À chaque ajout, modification ou suppression, <code>liste.json</code> est mis à jour automatiquement sur GitHub si un token valide est enregistré (scope recommandé : <strong>Contents: Read and write</strong> sur <code>JUKE-BOX</code>).
+        </p>
+
+        <div class="modal-footer">
+          <button id="copyJsonBtn" class="modal-btn secondary" type="button">📋 Copier liste.json</button>
+          <button id="resetCacheBtn" class="modal-btn secondary" type="button">↻ Recharger depuis GitHub</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const GITHUB_OWNER = "JAKES29950";
     const GITHUB_REPO = "JUKE-BOX";
+    const GITHUB_BRANCH = "main"; // Remplacez par "principal" si votre branche par défaut s'appelle ainsi
     const AUDIO_EXT = /\.(mp3|m4a|aac|ogg|wav)$/i;
     const CACHE_KEY = `jukebox_tracks_${GITHUB_OWNER}_${GITHUB_REPO}`;
+    const TOKEN_STORAGE_KEY = `jukebox_gh_token_${GITHUB_OWNER}_${GITHUB_REPO}`;
     const CACHE_TTL_MS = 60 * 60 * 1000;
+    const DIR_PASSWORD = "JAKEZBOX";
 
     const FALLBACK_TRACKS = [
       { file: "S01-01-ouverture-ia.m4a", title: "Ouverture IA", code: "A1" },
@@ -404,11 +691,111 @@
     const timeReadout = document.getElementById("timeReadout");
     const jukeboxEl = document.querySelector(".jukebox");
 
+    // Éléments de la modale Répertoire
+    const openDirBtn = document.getElementById("openDirBtn");
+    const closeDirBtn = document.getElementById("closeDirBtn");
+    const dirModal = document.getElementById("dirModal");
+    const authForm = document.getElementById("authForm");
+    const dirPasswordInput = document.getElementById("dirPassword");
+    const authError = document.getElementById("authError");
+    const dirManager = document.getElementById("dirManager");
+    const dirSeriesInfo = document.getElementById("dirSeriesInfo");
+    const ghTokenInput = document.getElementById("ghTokenInput");
+    const saveTokenBtn = document.getElementById("saveTokenBtn");
+    const tokenStatus = document.getElementById("tokenStatus");
+    const fileUpload = document.getElementById("fileUpload");
+    const dirList = document.getElementById("dirList");
+    const copyJsonBtn = document.getElementById("copyJsonBtn");
+    const resetCacheBtn = document.getElementById("resetCacheBtn");
+
+    let allTracks = [];
     let filteredTracks = [];
+    let currentFilter = "";
     let currentTrack = null;
     let switchTimer = null;
+    let isUnlocked = false;
+    const localBlobUrls = new Map();
+
+    function getGithubToken() {
+      return localStorage.getItem(TOKEN_STORAGE_KEY) || "";
+    }
+
+    function refreshTokenStatus() {
+      const token = getGithubToken().trim();
+      if (token) {
+        tokenStatus.textContent = "Token enregistré — synchronisation automatique de liste.json active.";
+        tokenStatus.classList.add("is-ok");
+      } else {
+        tokenStatus.textContent = "Aucun token enregistré (mode local uniquement).";
+        tokenStatus.classList.remove("is-ok");
+      }
+    }
+
+    async function syncListeJsonToGithub(tracksList) {
+      const token = getGithubToken().trim();
+      if (!token) {
+        return { ok: false, reason: "missing_token" };
+      }
+
+      const endpoint = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/liste.json`;
+      const headers = {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json"
+      };
+
+      let sha = undefined;
+      try {
+        const existingRes = await fetch(`${endpoint}?ref=${encodeURIComponent(GITHUB_BRANCH)}`, {
+          headers,
+          cache: "no-store"
+        });
+        if (existingRes.ok) {
+          const existingData = await existingRes.json();
+          sha = existingData.sha;
+        }
+      } catch {}
+
+      const payloadFiles = tracksList.map((t) => t.file);
+      const jsonContent = JSON.stringify({ files: payloadFiles }, null, 2) + "\n";
+      const base64Content = btoa(unescape(encodeURIComponent(jsonContent)));
+
+      const putRes = await fetch(endpoint, {
+        method: "PUT",
+        headers,
+        body: JSON.stringify({
+          message: `Mise à jour automatique liste.json (${payloadFiles.length} pistes)`,
+          content: base64Content,
+          branch: GITHUB_BRANCH,
+          ...(sha ? { sha } : {})
+        })
+      });
+
+      if (!putRes.ok) {
+        const errText = await putRes.text();
+        return { ok: false, reason: `api_${putRes.status}`, detail: errText };
+      }
+      return { ok: true };
+    }
+
+    async function commitTrackChanges(nextTracks, statusLabel) {
+      allTracks = normalizeTracks(nextTracks);
+      writeCache(allTracks, true);
+      renderKeypad(statusLabel);
+      renderDirList();
+
+      const sync = await syncListeJsonToGithub(allTracks);
+      if (sync.ok) {
+        nowPlayingEl.textContent = `${statusLabel} — liste.json synchronisé sur GitHub.`;
+      } else if (sync.reason === "missing_token") {
+        nowPlayingEl.textContent = `${statusLabel} (local uniquement — ajoutez un token GitHub pour liste.json).`;
+      } else {
+        nowPlayingEl.textContent = `${statusLabel} (échec sync GitHub : ${sync.reason}).`;
+      }
+    }
 
     function audioUrl(filename) {
+      if (localBlobUrls.has(filename)) return localBlobUrls.get(filename);
       return encodeURI(filename).replace(/#/g, "%23");
     }
 
@@ -471,17 +858,18 @@
         if (!raw) return null;
         const parsed = JSON.parse(raw);
         if (!Array.isArray(parsed.tracks) || !parsed.timestamp) return null;
-        if (Date.now() - parsed.timestamp > CACHE_TTL_MS) return null;
+        if (Date.now() - parsed.timestamp > CACHE_TTL_MS && !parsed.manual) return null;
         return parsed.tracks;
       } catch {
         return null;
       }
     }
 
-    function writeCache(tracks) {
+    function writeCache(tracks, manual = false) {
       try {
         localStorage.setItem(CACHE_KEY, JSON.stringify({
           timestamp: Date.now(),
+          manual,
           tracks
         }));
       } catch {}
@@ -543,6 +931,188 @@
       switchTimer = setTimeout(() => startTrackAudio(track), delay);
     }
 
+    function renderKeypad(sourceLabel = "") {
+      filteredTracks = allTracks.filter((t) => {
+        if (!currentFilter) return true;
+        return t.file.startsWith(currentFilter) || t.file.startsWith(currentFilter.replace(/^#/, ""));
+      });
+
+      keypadEl.innerHTML = "";
+      emptyEl.hidden = filteredTracks.length > 0;
+
+      if (sourceLabel) {
+        if (sourceLabel.includes("secours")) {
+          nowPlayingEl.textContent = "Liste de secours affichée (quota API GitHub atteint).";
+        } else if (!filteredTracks.length) {
+          nowPlayingEl.textContent = "Aucun fichier trouvé avec ce filtre.";
+        } else {
+          nowPlayingEl.textContent = `Sélectionnez un fichier (${sourceLabel}).`;
+        }
+      }
+
+      filteredTracks.forEach((track, index) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "key-btn";
+        btn.setAttribute("aria-pressed", "false");
+        btn.innerHTML = `<span class="key-code">${track.code}</span><span class="key-title">${track.title}</span>`;
+        btn.addEventListener("click", () => playTrack(index));
+        keypadEl.appendChild(btn);
+      });
+
+      updatePauseButton();
+      notifyParentHeight();
+    }
+
+    function renderDirList() {
+      const seriesLabel = currentFilter || "toutes les séries";
+      dirSeriesInfo.textContent = `Série active : ${seriesLabel} (${filteredTracks.length} fichier(s)).`;
+      dirList.innerHTML = "";
+
+      if (!filteredTracks.length) {
+        dirList.innerHTML = `<p class="modal-note">Aucun fichier dans cette série.</p>`;
+        return;
+      }
+
+      filteredTracks.forEach((track) => {
+        const row = document.createElement("div");
+        row.className = "dir-item";
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "dir-item-name";
+        nameSpan.textContent = track.file;
+
+        const actions = document.createElement("div");
+        actions.className = "dir-item-actions";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "modal-btn secondary";
+        editBtn.textContent = "Modifier";
+        editBtn.addEventListener("click", async () => {
+          const newName = prompt("Nouveau nom du fichier :", track.file);
+          if (!newName || newName.trim() === "" || newName.trim() === track.file) return;
+          const cleanName = newName.trim();
+          if (!AUDIO_EXT.test(cleanName)) {
+            alert("Le nom doit se terminer par .mp3, .m4a, .aac, .ogg ou .wav");
+            return;
+          }
+          if (localBlobUrls.has(track.file)) {
+            localBlobUrls.set(cleanName, localBlobUrls.get(track.file));
+            localBlobUrls.delete(track.file);
+          }
+          const nextList = allTracks.map((t) => (t.file === track.file ? cleanName : t.file));
+          await commitTrackChanges(nextList, "fichier modifié");
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "modal-btn danger";
+        delBtn.textContent = "Effacer";
+        delBtn.addEventListener("click", async () => {
+          if (!confirm(`Effacer « ${track.file} » du répertoire ?`)) return;
+          if (currentTrack && currentTrack.file === track.file) stopAndReset();
+          const nextList = allTracks.filter((t) => t.file !== track.file).map((t) => t.file);
+          await commitTrackChanges(nextList, "fichier effacé");
+        });
+
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+        row.appendChild(nameSpan);
+        row.appendChild(actions);
+        dirList.appendChild(row);
+      });
+    }
+
+    saveTokenBtn.addEventListener("click", () => {
+      const val = ghTokenInput.value.trim();
+      if (val) {
+        localStorage.setItem(TOKEN_STORAGE_KEY, val);
+        ghTokenInput.value = "";
+      } else {
+        localStorage.removeItem(TOKEN_STORAGE_KEY);
+      }
+      refreshTokenStatus();
+    });
+
+    openDirBtn.addEventListener("click", () => {
+      dirModal.classList.add("is-open");
+      authError.hidden = true;
+      if (isUnlocked) {
+        authForm.hidden = true;
+        dirManager.hidden = false;
+        refreshTokenStatus();
+        renderDirList();
+      } else {
+        authForm.hidden = false;
+        dirManager.hidden = true;
+        dirPasswordInput.value = "";
+        setTimeout(() => dirPasswordInput.focus(), 50);
+      }
+    });
+
+    closeDirBtn.addEventListener("click", () => {
+      dirModal.classList.remove("is-open");
+    });
+
+    dirModal.addEventListener("click", (e) => {
+      if (e.target === dirModal) dirModal.classList.remove("is-open");
+    });
+
+    authForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (dirPasswordInput.value.trim() === DIR_PASSWORD) {
+        isUnlocked = true;
+        authError.hidden = true;
+        authForm.hidden = true;
+        dirManager.hidden = false;
+        refreshTokenStatus();
+        renderDirList();
+      } else {
+        authError.hidden = false;
+        dirPasswordInput.select();
+      }
+    });
+
+    fileUpload.addEventListener("change", async () => {
+      const file = fileUpload.files?.[0];
+      if (!file) return;
+      let targetName = file.name.trim();
+      const prefix = currentFilter || "S01-";
+      if (prefix && !targetName.startsWith(prefix)) {
+        targetName = `${prefix}${targetName}`;
+      }
+      if (!AUDIO_EXT.test(targetName)) {
+        alert("Format non supporté. Utilisez .mp3, .m4a, .aac, .ogg ou .wav.");
+        fileUpload.value = "";
+        return;
+      }
+      localBlobUrls.set(targetName, URL.createObjectURL(file));
+      const names = allTracks.map((t) => t.file);
+      if (!names.includes(targetName)) names.push(targetName);
+      fileUpload.value = "";
+      await commitTrackChanges(names, "fichier transféré");
+    });
+
+    copyJsonBtn.addEventListener("click", async () => {
+      const jsonText = JSON.stringify({ files: allTracks.map((t) => t.file) }, null, 2);
+      try {
+        await navigator.clipboard.writeText(jsonText);
+        copyJsonBtn.textContent = "✅ liste.json copié !";
+        setTimeout(() => { copyJsonBtn.textContent = "📋 Copier liste.json"; }, 2000);
+      } catch {
+        prompt("Copiez ce contenu dans liste.json :", jsonText);
+      }
+    });
+
+    resetCacheBtn.addEventListener("click", async () => {
+      localStorage.removeItem(CACHE_KEY);
+      const { tracks, source } = await loadRepoAudioFiles();
+      allTracks = tracks;
+      renderKeypad(source);
+      renderDirList();
+    });
+
     pauseBtn.addEventListener("click", () => {
       if (!currentTrack) return;
 
@@ -563,7 +1133,13 @@
 
     async function loadRepoAudioFiles() {
       if (window.location.protocol === "file:") {
-        return { tracks: FALLBACK_TRACKS, source: "local" };
+        const cached = readCache();
+        return { tracks: cached && cached.length ? cached : FALLBACK_TRACKS, source: "local" };
+      }
+
+      const cached = readCache();
+      if (cached && cached.length) {
+        return { tracks: cached, source: "cache local" };
       }
 
       try {
@@ -578,11 +1154,6 @@
           }
         }
       } catch {}
-
-      const cached = readCache();
-      if (cached && cached.length) {
-        return { tracks: cached, source: "cache local" };
-      }
 
       for (const branch of ["principal", "main"]) {
         try {
@@ -613,38 +1184,12 @@
 
     async function init() {
       const params = new URLSearchParams(window.location.search);
-      const filter = decodeURIComponent(params.get("filtre") || "");
-      filterBadgeEl.textContent = filter ? `Filtre : ${filter}` : "Filtre : tous";
+      currentFilter = decodeURIComponent(params.get("filtre") || "");
+      filterBadgeEl.textContent = currentFilter ? `Filtre : ${currentFilter}` : "Filtre : tous";
 
-      const { tracks: allTracks, source } = await loadRepoAudioFiles();
-      filteredTracks = allTracks.filter((t) => {
-        if (!filter) return true;
-        return t.file.startsWith(filter) || t.file.startsWith(filter.replace(/^#/, ""));
-      });
-
-      keypadEl.innerHTML = "";
-      emptyEl.hidden = filteredTracks.length > 0;
-
-      if (source.includes("secours")) {
-        nowPlayingEl.textContent = "Liste de secours affichée (quota API GitHub atteint).";
-      } else if (!filteredTracks.length) {
-        nowPlayingEl.textContent = "Aucun fichier trouvé avec ce filtre.";
-      } else {
-        nowPlayingEl.textContent = `Sélectionnez un fichier (${source}).`;
-      }
-
-      filteredTracks.forEach((track, index) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "key-btn";
-        btn.setAttribute("aria-pressed", "false");
-        btn.innerHTML = `<span class="key-code">${track.code}</span><span class="key-title">${track.title}</span>`;
-        btn.addEventListener("click", () => playTrack(index));
-        keypadEl.appendChild(btn);
-      });
-
-      updatePauseButton();
-      notifyParentHeight();
+      const { tracks, source } = await loadRepoAudioFiles();
+      allTracks = tracks;
+      renderKeypad(source);
     }
 
     if (jukeboxEl && "ResizeObserver" in window) {
