@@ -4,11 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jukebox 45 Tours — Électrophone Rétro</title>
-
   <!-- Favicon 45 tours universel (intégré en SVG) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23121212' stroke='%23333' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23282828' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23282828' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23f59e0b' stroke='%23141414' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%23f2eee6' stroke='%232b2623' stroke-width='1.5'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23121212'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23f59e0b'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%23f2eee6'/%3E%3C/svg%3E" />
-
   <style>
     :root {
       --walnut-dark: #2a1810;
@@ -22,15 +20,12 @@
       --coral: #d9483b;
       --ink: #241711;
     }
-
     * { box-sizing: border-box; }
-
     html, body {
       height: auto;
       min-height: 0;
       overflow-x: hidden;
     }
-
     body {
       margin: 0;
       padding: 8px;
@@ -40,7 +35,6 @@
       display: flex;
       justify-content: center;
     }
-
     .jukebox {
       width: 100%;
       max-width: 720px;
@@ -62,7 +56,6 @@
       position: relative;
       overflow: hidden;
     }
-
     .jukebox-header {
       position: relative;
       display: flex;
@@ -77,7 +70,6 @@
       box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.85), 0 5px 14px rgba(0, 0, 0, 0.35);
       margin-bottom: 16px;
     }
-
     .brand {
       font-size: 0.96rem;
       letter-spacing: 0.14em;
@@ -85,14 +77,12 @@
       color: #2d1c14;
       font-weight: 800;
     }
-
     .header-actions {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
-
     .filter-badge {
       font-size: 0.8rem;
       padding: 4px 12px;
@@ -102,7 +92,6 @@
       font-weight: 700;
       letter-spacing: 0.04em;
     }
-
     .dir-btn {
       display: inline-flex;
       align-items: center;
@@ -118,13 +107,10 @@
       box-shadow: 0 2px 0 #7a5438;
       transition: transform 0.08s ease;
     }
-
     .dir-btn:active {
       transform: translateY(1px);
       box-shadow: 0 1px 0 #7a5438;
     }
-
-    /* Plateau rétro clair pour faire ressortir le vinyle noir */
     .stage {
       position: relative;
       display: flex;
@@ -143,7 +129,6 @@
       margin-bottom: 16px;
       color: var(--ink);
     }
-
     .turntable-wrap {
       position: relative;
       width: 268px;
@@ -157,7 +142,6 @@
         inset 0 2px 6px rgba(255, 255, 255, 0.9);
       border: 4px solid #fdfbf6;
     }
-
     .vinyl {
       width: 232px;
       height: 232px;
@@ -185,10 +169,8 @@
       animation: spin 1.33s linear infinite;
       animation-play-state: paused;
     }
-
     .vinyl.is-spinning { animation-play-state: running; }
     @keyframes spin { to { transform: rotate(360deg); } }
-
     .label {
       width: 86px;
       height: 86px;
@@ -207,7 +189,6 @@
       box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.45);
       position: relative;
     }
-
     .label::after {
       content: "";
       position: absolute;
@@ -218,7 +199,6 @@
       border: 2px solid #2b2623;
       bottom: 8px;
     }
-
     .tonearm-svg {
       position: absolute;
       top: -6px;
@@ -231,16 +211,13 @@
       pointer-events: none;
       filter: drop-shadow(0 5px 7px rgba(0, 0, 0, 0.45));
     }
-
     body.arm-playing .tonearm-svg { transform: rotate(9deg); }
-
     .now-playing {
       font-size: 0.9rem;
       font-weight: 700;
       color: #2f1f17;
       text-align: center;
     }
-
     .transport-bar {
       display: flex;
       flex-wrap: wrap;
@@ -248,7 +225,6 @@
       justify-content: center;
       gap: 12px;
     }
-
     .transport-btn {
       display: inline-flex;
       align-items: center;
@@ -264,28 +240,23 @@
       box-shadow: 0 3px 0 #5b3a29, 0 5px 12px rgba(0, 0, 0, 0.2);
       transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
     }
-
     .transport-btn:hover:not(:disabled) {
       background: linear-gradient(180deg, #fffdf7 0%, #f1dfc0 100%);
     }
-
     .transport-btn:active:not(:disabled) {
       transform: translateY(2px);
       box-shadow: 0 1px 0 #5b3a29;
     }
-
     .transport-btn:disabled {
       opacity: 0.45;
       cursor: not-allowed;
       box-shadow: none;
     }
-
     .transport-btn.is-paused {
       background: linear-gradient(180deg, #ffd166 0%, #f59e0b 100%);
       border-color: #9a5200;
       box-shadow: 0 3px 0 #9a5200;
     }
-
     .time-readout {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.84rem;
@@ -296,7 +267,6 @@
       border-radius: 8px;
       border: 1px solid rgba(44, 30, 22, 0.25);
     }
-
     .keypad-panel {
       position: relative;
       padding: 16px;
@@ -305,13 +275,11 @@
       border: 2px solid #966a4a;
       margin-bottom: 14px;
     }
-
     .keypad-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
       gap: 10px;
     }
-
     .key-btn {
       display: flex;
       align-items: center;
@@ -327,7 +295,6 @@
       box-shadow: 0 4px 0 #7a5438, 0 6px 12px rgba(0, 0, 0, 0.45);
       transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
-
     .key-btn[aria-pressed="true"],
     .key-btn.is-active {
       transform: translateY(3px);
@@ -335,7 +302,6 @@
       background: linear-gradient(180deg, #fff0c2 0%, #ffc45e 100%);
       border-color: var(--coral);
     }
-
     .key-code {
       flex: 0 0 auto;
       padding: 3px 7px;
@@ -345,7 +311,6 @@
       font-weight: 800;
       font-size: 0.82rem;
     }
-
     .key-title {
       overflow: hidden;
       text-overflow: ellipsis;
@@ -353,14 +318,12 @@
       font-size: 0.88rem;
       font-weight: 700;
     }
-
     .keypad-empty {
       margin: 0;
       font-size: 0.9rem;
       color: #ffd166;
       text-align: center;
     }
-
     .grille {
       height: 34px;
       border-radius: 12px;
@@ -375,8 +338,6 @@
         ),
         linear-gradient(180deg, #3b2318 0%, #1c110c 100%);
     }
-
-    /* Modale Répertoire (protégée par mot de passe) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -387,11 +348,7 @@
       padding: 16px;
       z-index: 999;
     }
-
-    .modal-backdrop.is-open {
-      display: flex;
-    }
-
+    .modal-backdrop.is-open { display: flex; }
     .modal-card {
       width: 100%;
       max-width: 580px;
@@ -404,7 +361,6 @@
       padding: 20px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
-
     .modal-header {
       display: flex;
       align-items: center;
@@ -412,14 +368,12 @@
       gap: 10px;
       margin-bottom: 14px;
     }
-
     .modal-title {
       margin: 0;
       font-size: 1.05rem;
       font-weight: 800;
       color: #2d1c14;
     }
-
     .close-btn {
       border: none;
       background: #2b1d15;
@@ -430,19 +384,16 @@
       font-weight: 800;
       cursor: pointer;
     }
-
     .auth-box {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
-
     .auth-row {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
     }
-
     .modal-input {
       flex: 1 1 200px;
       padding: 9px 12px;
@@ -453,7 +404,6 @@
       background: #fff;
       color: var(--ink);
     }
-
     .modal-btn {
       padding: 8px 14px;
       border-radius: 10px;
@@ -464,24 +414,20 @@
       font-size: 0.84rem;
       cursor: pointer;
     }
-
     .modal-btn.secondary {
       background: linear-gradient(180deg, #fffaf0 0%, #dfd3be 100%);
     }
-
     .modal-btn.danger {
       background: linear-gradient(180deg, #f8897e 0%, #d9483b 100%);
       color: #fff;
       border-color: #7c1f17;
     }
-
     .auth-error {
       color: #b91c1c;
       font-size: 0.84rem;
       font-weight: 700;
       margin: 0;
     }
-
     .token-box {
       background: rgba(255, 255, 255, 0.8);
       border: 1.5px solid #c9b498;
@@ -492,24 +438,18 @@
       flex-direction: column;
       gap: 8px;
     }
-
     .token-box label {
       font-size: 0.82rem;
       font-weight: 800;
       color: #2d1c14;
     }
-
     .token-status {
       font-size: 0.78rem;
       font-weight: 700;
       margin: 0;
       color: #5b3a29;
     }
-
-    .token-status.is-ok {
-      color: #166534;
-    }
-
+    .token-status.is-ok { color: #166534; }
     .upload-box {
       background: rgba(255, 255, 255, 0.72);
       border: 1.5px dashed #966a4a;
@@ -520,19 +460,16 @@
       flex-direction: column;
       gap: 8px;
     }
-
     .upload-box label {
       font-size: 0.84rem;
       font-weight: 700;
     }
-
     .dir-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
       margin-bottom: 14px;
     }
-
     .dir-item {
       display: flex;
       flex-wrap: wrap;
@@ -544,26 +481,22 @@
       border-radius: 10px;
       border: 1px solid #cbb9a0;
     }
-
     .dir-item-name {
       font-size: 0.85rem;
       font-weight: 700;
       word-break: break-all;
       flex: 1 1 180px;
     }
-
     .dir-item-actions {
       display: flex;
       gap: 6px;
     }
-
     .modal-note {
       font-size: 0.76rem;
       color: #5b3a29;
       margin: 0 0 10px;
       line-height: 1.4;
     }
-
     .modal-footer {
       display: flex;
       flex-wrap: wrap;
@@ -633,29 +566,24 @@
       <!-- Étape 2 : Gestion des fichiers + Sync GitHub -->
       <div id="dirManager" hidden>
         <p id="dirSeriesInfo" class="modal-note"></p>
-
         <div class="token-box">
-          <label for="ghTokenInput">Token GitHub (sync automatique de <code>liste.json</code>) :</label>
+          <label for="ghTokenInput">Token GitHub (sync automatique de <code id="jsonFileNameLabel">LISTE.JSON</code>) :</label>
           <div class="auth-row">
             <input id="ghTokenInput" class="modal-input" type="password" placeholder="github_pat_..." autocomplete="off" />
             <button id="saveTokenBtn" class="modal-btn" type="button">Enregistrer</button>
           </div>
           <p id="tokenStatus" class="token-status">Aucun token enregistré (mode local uniquement).</p>
         </div>
-
         <div class="upload-box">
           <label for="fileUpload">Transférer un nouveau fichier audio (le préfixe de la série sera appliqué automatiquement) :</label>
           <input id="fileUpload" type="file" accept=".mp3,.m4a,.aac,.ogg,.wav,audio/*" />
         </div>
-
         <div id="dirList" class="dir-list"></div>
-
         <p class="modal-note">
-          À chaque ajout, modification ou suppression, <code>liste.json</code> est mis à jour automatiquement sur GitHub si un token valide est enregistré (scope recommandé : <strong>Contents: Read and write</strong> sur <code>JUKE-BOX</code>).
+          À chaque ajout, modification ou suppression, <code id="jsonFileNameNote">LISTE.JSON</code> est mis à jour automatiquement sur GitHub si un token valide est enregistré (scope recommandé : <strong>Contents: Read and write</strong> sur <code>JUKE-BOX</code>).
         </p>
-
         <div class="modal-footer">
-          <button id="copyJsonBtn" class="modal-btn secondary" type="button">📋 Copier liste.json</button>
+          <button id="copyJsonBtn" class="modal-btn secondary" type="button">📋 Copier JSON</button>
           <button id="resetCacheBtn" class="modal-btn secondary" type="button">↻ Recharger depuis GitHub</button>
         </div>
       </div>
@@ -667,7 +595,6 @@
     const GITHUB_REPO = "JUKE-BOX";
     const GITHUB_BRANCH = "main"; // Remplacez par "principal" si votre branche par défaut s'appelle ainsi
     const AUDIO_EXT = /\.(mp3|m4a|aac|ogg|wav)$/i;
-    const CACHE_KEY = `jukebox_tracks_${GITHUB_OWNER}_${GITHUB_REPO}`;
     const TOKEN_STORAGE_KEY = `jukebox_gh_token_${GITHUB_OWNER}_${GITHUB_REPO}`;
     const CACHE_TTL_MS = 60 * 60 * 1000;
     const DIR_PASSWORD = "JAKEZBOX";
@@ -700,6 +627,8 @@
     const authError = document.getElementById("authError");
     const dirManager = document.getElementById("dirManager");
     const dirSeriesInfo = document.getElementById("dirSeriesInfo");
+    const jsonFileNameLabel = document.getElementById("jsonFileNameLabel");
+    const jsonFileNameNote = document.getElementById("jsonFileNameNote");
     const ghTokenInput = document.getElementById("ghTokenInput");
     const saveTokenBtn = document.getElementById("saveTokenBtn");
     const tokenStatus = document.getElementById("tokenStatus");
@@ -711,10 +640,30 @@
     let allTracks = [];
     let filteredTracks = [];
     let currentFilter = "";
+    let currentJsonFile = "LISTE.JSON";
     let currentTrack = null;
     let switchTimer = null;
     let isUnlocked = false;
     const localBlobUrls = new Map();
+
+    // Détermine le fichier JSON à partir du préfixe (ex: "S01-" -> "S01-LISTE.JSON")
+    function getJsonFileName(filter) {
+      const clean = (filter || "").replace(/^#/, "").trim();
+      if (!clean) return "LISTE.JSON";
+      const normalized = clean.endsWith("-") ? clean : `${clean}-`;
+      return `${normalized.toUpperCase()}LISTE.JSON`;
+    }
+
+    // Clé de cache isolée par fichier JSON / série
+    function getCacheKey() {
+      return `jukebox_tracks_${GITHUB_OWNER}_${GITHUB_REPO}_${currentJsonFile}`;
+    }
+
+    function updateJsonFileLabels() {
+      if (jsonFileNameLabel) jsonFileNameLabel.textContent = currentJsonFile;
+      if (jsonFileNameNote) jsonFileNameNote.textContent = currentJsonFile;
+      if (copyJsonBtn) copyJsonBtn.textContent = `📋 Copier ${currentJsonFile}`;
+    }
 
     function getGithubToken() {
       return localStorage.getItem(TOKEN_STORAGE_KEY) || "";
@@ -723,7 +672,7 @@
     function refreshTokenStatus() {
       const token = getGithubToken().trim();
       if (token) {
-        tokenStatus.textContent = "Token enregistré — synchronisation automatique de liste.json active.";
+        tokenStatus.textContent = `Token enregistré — synchronisation automatique de ${currentJsonFile} active.`;
         tokenStatus.classList.add("is-ok");
       } else {
         tokenStatus.textContent = "Aucun token enregistré (mode local uniquement).";
@@ -736,14 +685,12 @@
       if (!token) {
         return { ok: false, reason: "missing_token" };
       }
-
-      const endpoint = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/liste.json`;
+      const endpoint = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${encodeURIComponent(currentJsonFile)}`;
       const headers = {
         Authorization: `Bearer ${token}`,
         Accept: "application/vnd.github+json",
         "Content-Type": "application/json"
       };
-
       let sha = undefined;
       try {
         const existingRes = await fetch(`${endpoint}?ref=${encodeURIComponent(GITHUB_BRANCH)}`, {
@@ -764,13 +711,12 @@
         method: "PUT",
         headers,
         body: JSON.stringify({
-          message: `Mise à jour automatique liste.json (${payloadFiles.length} pistes)`,
+          message: `Mise à jour automatique ${currentJsonFile} (${payloadFiles.length} pistes)`,
           content: base64Content,
           branch: GITHUB_BRANCH,
           ...(sha ? { sha } : {})
         })
       });
-
       if (!putRes.ok) {
         const errText = await putRes.text();
         return { ok: false, reason: `api_${putRes.status}`, detail: errText };
@@ -786,9 +732,9 @@
 
       const sync = await syncListeJsonToGithub(allTracks);
       if (sync.ok) {
-        nowPlayingEl.textContent = `${statusLabel} — liste.json synchronisé sur GitHub.`;
+        nowPlayingEl.textContent = `${statusLabel} — ${currentJsonFile} synchronisé sur GitHub.`;
       } else if (sync.reason === "missing_token") {
-        nowPlayingEl.textContent = `${statusLabel} (local uniquement — ajoutez un token GitHub pour liste.json).`;
+        nowPlayingEl.textContent = `${statusLabel} (local uniquement — ajoutez un token GitHub pour ${currentJsonFile}).`;
       } else {
         nowPlayingEl.textContent = `${statusLabel} (échec sync GitHub : ${sync.reason}).`;
       }
@@ -840,10 +786,16 @@
       }
     }
 
+    function matchesFilter(filename) {
+      if (!currentFilter) return true;
+      const cleanFilter = currentFilter.replace(/^#/, "");
+      return filename.startsWith(currentFilter) || filename.startsWith(cleanFilter);
+    }
+
     function normalizeTracks(rawList) {
       return rawList
         .map((item) => (typeof item === "string" ? item : (item.file || item.name || "")))
-        .filter((name) => AUDIO_EXT.test(name))
+        .filter((name) => AUDIO_EXT.test(name) && matchesFilter(name))
         .sort((a, b) => a.localeCompare(b, "fr"))
         .map((name, idx) => ({
           file: name,
@@ -854,7 +806,7 @@
 
     function readCache() {
       try {
-        const raw = localStorage.getItem(CACHE_KEY);
+        const raw = localStorage.getItem(getCacheKey());
         if (!raw) return null;
         const parsed = JSON.parse(raw);
         if (!Array.isArray(parsed.tracks) || !parsed.timestamp) return null;
@@ -867,7 +819,7 @@
 
     function writeCache(tracks, manual = false) {
       try {
-        localStorage.setItem(CACHE_KEY, JSON.stringify({
+        localStorage.setItem(getCacheKey(), JSON.stringify({
           timestamp: Date.now(),
           manual,
           tracks
@@ -900,7 +852,6 @@
       labelTitleEl.textContent = track.title;
       nowPlayingEl.textContent = `Lecture : ${track.file}`;
       document.body.classList.add("arm-playing");
-
       audioEl.src = audioUrl(track.file);
       audioEl.currentTime = 0;
       audioEl.play().then(() => {
@@ -917,39 +868,30 @@
     function playTrack(index) {
       const track = filteredTracks[index];
       if (!track) return;
-
       clearTimeout(switchTimer);
       setActiveKey(index);
-
       const wasPlaying = document.body.classList.contains("arm-playing") || !audioEl.paused;
       audioEl.pause();
       document.body.classList.remove("arm-playing");
       vinylEl.classList.remove("is-spinning");
       nowPlayingEl.textContent = `Changement de disque : ${track.title}…`;
-
       const delay = wasPlaying ? 380 : 80;
       switchTimer = setTimeout(() => startTrackAudio(track), delay);
     }
 
     function renderKeypad(sourceLabel = "") {
-      filteredTracks = allTracks.filter((t) => {
-        if (!currentFilter) return true;
-        return t.file.startsWith(currentFilter) || t.file.startsWith(currentFilter.replace(/^#/, ""));
-      });
-
+      filteredTracks = allTracks.filter((t) => matchesFilter(t.file));
       keypadEl.innerHTML = "";
       emptyEl.hidden = filteredTracks.length > 0;
-
       if (sourceLabel) {
         if (sourceLabel.includes("secours")) {
-          nowPlayingEl.textContent = "Liste de secours affichée (quota API GitHub atteint).";
+          nowPlayingEl.textContent = `Liste de secours affichée (${currentJsonFile} introuvable / quota API atteint).`;
         } else if (!filteredTracks.length) {
-          nowPlayingEl.textContent = "Aucun fichier trouvé avec ce filtre.";
+          nowPlayingEl.textContent = `Aucun fichier trouvé pour ${currentJsonFile}.`;
         } else {
           nowPlayingEl.textContent = `Sélectionnez un fichier (${sourceLabel}).`;
         }
       }
-
       filteredTracks.forEach((track, index) => {
         const btn = document.createElement("button");
         btn.type = "button";
@@ -959,21 +901,18 @@
         btn.addEventListener("click", () => playTrack(index));
         keypadEl.appendChild(btn);
       });
-
       updatePauseButton();
       notifyParentHeight();
     }
 
     function renderDirList() {
       const seriesLabel = currentFilter || "toutes les séries";
-      dirSeriesInfo.textContent = `Série active : ${seriesLabel} (${filteredTracks.length} fichier(s)).`;
+      dirSeriesInfo.textContent = `Série active : ${seriesLabel} — Fichier : ${currentJsonFile} (${filteredTracks.length} fichier(s)).`;
       dirList.innerHTML = "";
-
       if (!filteredTracks.length) {
         dirList.innerHTML = `<p class="modal-note">Aucun fichier dans cette série.</p>`;
         return;
       }
-
       filteredTracks.forEach((track) => {
         const row = document.createElement("div");
         row.className = "dir-item";
@@ -1010,7 +949,7 @@
         delBtn.className = "modal-btn danger";
         delBtn.textContent = "Effacer";
         delBtn.addEventListener("click", async () => {
-          if (!confirm(`Effacer « ${track.file} » du répertoire ?`)) return;
+          if (!confirm(`Effacer « ${track.file} » du répertoire ${currentJsonFile} ?`)) return;
           if (currentTrack && currentTrack.file === track.file) stopAndReset();
           const nextList = allTracks.filter((t) => t.file !== track.file).map((t) => t.file);
           await commitTrackChanges(nextList, "fichier effacé");
@@ -1038,6 +977,7 @@
     openDirBtn.addEventListener("click", () => {
       dirModal.classList.add("is-open");
       authError.hidden = true;
+      updateJsonFileLabels();
       if (isUnlocked) {
         authForm.hidden = true;
         dirManager.hidden = false;
@@ -1078,7 +1018,7 @@
       const file = fileUpload.files?.[0];
       if (!file) return;
       let targetName = file.name.trim();
-      const prefix = currentFilter || "S01-";
+      const prefix = currentFilter || "";
       if (prefix && !targetName.startsWith(prefix)) {
         targetName = `${prefix}${targetName}`;
       }
@@ -1098,15 +1038,15 @@
       const jsonText = JSON.stringify({ files: allTracks.map((t) => t.file) }, null, 2);
       try {
         await navigator.clipboard.writeText(jsonText);
-        copyJsonBtn.textContent = "✅ liste.json copié !";
-        setTimeout(() => { copyJsonBtn.textContent = "📋 Copier liste.json"; }, 2000);
+        copyJsonBtn.textContent = `✅ ${currentJsonFile} copié !`;
+        setTimeout(() => { copyJsonBtn.textContent = `📋 Copier ${currentJsonFile}`; }, 2000);
       } catch {
-        prompt("Copiez ce contenu dans liste.json :", jsonText);
+        prompt(`Copiez ce contenu dans ${currentJsonFile} :`, jsonText);
       }
     });
 
     resetCacheBtn.addEventListener("click", async () => {
-      localStorage.removeItem(CACHE_KEY);
+      localStorage.removeItem(getCacheKey());
       const { tracks, source } = await loadRepoAudioFiles();
       allTracks = tracks;
       renderKeypad(source);
@@ -1115,7 +1055,6 @@
 
     pauseBtn.addEventListener("click", () => {
       if (!currentTrack) return;
-
       if (audioEl.paused) {
         audioEl.play().then(() => {
           document.body.classList.add("arm-playing");
@@ -1134,46 +1073,46 @@
     async function loadRepoAudioFiles() {
       if (window.location.protocol === "file:") {
         const cached = readCache();
-        return { tracks: cached && cached.length ? cached : FALLBACK_TRACKS, source: "local" };
+        return { tracks: cached && cached.length ? cached : normalizeTracks(FALLBACK_TRACKS), source: "local" };
       }
 
       const cached = readCache();
       if (cached && cached.length) {
-        return { tracks: cached, source: "cache local" };
+        return { tracks: cached, source: `cache local (${currentJsonFile})` };
       }
 
+      // 1. Lecture directe du fichier JSON dédié à la série (ex: S01-LISTE.JSON)
       try {
-        const jsonRes = await fetch(`./liste.json?t=${Date.now()}`, { cache: "no-store" });
+        const jsonRes = await fetch(`./${encodeURIComponent(currentJsonFile)}?t=${Date.now()}`, { cache: "no-store" });
         if (jsonRes.ok) {
           const data = await jsonRes.json();
           const list = Array.isArray(data) ? data : (Array.isArray(data.files) ? data.files : null);
           if (list) {
             const tracks = normalizeTracks(list);
             writeCache(tracks);
-            return { tracks, source: "liste.json" };
+            return { tracks, source: currentJsonFile };
           }
         }
       } catch {}
 
-      for (const branch of ["principal", "main"]) {
+      // 2. Secours : scan du dépôt GitHub en filtrant par le préfixe actif
+      for (const branch of [GITHUB_BRANCH, "principal", "main"]) {
         try {
           const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/?ref=${branch}&t=${Date.now()}`;
           const res = await fetch(apiUrl, { cache: "no-store" });
           if (!res.ok) continue;
           const items = await res.json();
           if (!Array.isArray(items)) continue;
-
           const audioNames = items
             .filter((item) => item.type === "file" && AUDIO_EXT.test(item.name))
             .map((item) => item.name);
-
           const tracks = normalizeTracks(audioNames);
           writeCache(tracks);
           return { tracks, source: `GitHub (${branch})` };
         } catch {}
       }
 
-      return { tracks: FALLBACK_TRACKS, source: "secours (quota API)" };
+      return { tracks: normalizeTracks(FALLBACK_TRACKS), source: "secours (quota API)" };
     }
 
     function notifyParentHeight() {
@@ -1185,7 +1124,9 @@
     async function init() {
       const params = new URLSearchParams(window.location.search);
       currentFilter = decodeURIComponent(params.get("filtre") || "");
+      currentJsonFile = getJsonFileName(currentFilter);
       filterBadgeEl.textContent = currentFilter ? `Filtre : ${currentFilter}` : "Filtre : tous";
+      updateJsonFileLabels();
 
       const { tracks, source } = await loadRepoAudioFiles();
       allTracks = tracks;
@@ -1195,7 +1136,6 @@
     if (jukeboxEl && "ResizeObserver" in window) {
       new ResizeObserver(() => notifyParentHeight()).observe(jukeboxEl);
     }
-
     audioEl.addEventListener("timeupdate", updateTimeReadout);
     audioEl.addEventListener("loadedmetadata", updateTimeReadout);
     audioEl.addEventListener("ended", stopAndReset);
